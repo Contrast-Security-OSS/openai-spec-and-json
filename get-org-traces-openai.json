@@ -1,0 +1,194 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Get Organization Traces",
+    "description": "API to get traces/vulnerabilities across an entire Contrast Security organization",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://apptwo.contrastsecurity.com"
+    }
+  ],
+  "paths": {
+    "/ng/{orgUuid}/orgtraces/filter": {
+      "post": {
+        "summary": "Get organization vulnerabilities",
+        "description": "Get traces/vulnerabilities across the entire organization with filtering options",
+        "operationId": "getOrgTraces",
+        "parameters": [
+          {
+            "name": "orgUuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Organization UUID"
+          },
+          {
+            "name": "expand",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "application",
+                  "events",
+                  "notes",
+                  "request",
+                  "servers",
+                  "session_metadata",
+                  "server_environments",
+                  "sink",
+                  "vulnerability_instances",
+                  "skip_links"
+                ]
+              }
+            },
+            "description": "Load additional data"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Limit number of traces"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Offset for pagination"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "application.name",
+                "lastTimeSeen",
+                "metadata",
+                "severity",
+                "status",
+                "title"
+              ]
+            },
+            "description": "Sort by field"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filterText": {
+                    "type": "string"
+                  },
+                  "applicationIds": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "severities": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "status": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "vulnTypes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "environments": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "metadataFilters": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "startDate": {
+                    "type": "integer",
+                    "format": "int64"
+                  },
+                  "endDate": {
+                    "type": "integer",
+                    "format": "int64"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "traces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": [],
+            "Authorization": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "API-Key"
+      },
+      "Authorization": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "Base64 encoded credentials of 'username:service-key'"
+      }
+    }
+  }
+}

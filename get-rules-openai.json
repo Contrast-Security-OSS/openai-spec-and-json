@@ -1,0 +1,123 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Get Rules",
+    "description": "API to get vulnerability rules/types in Contrast Security",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://apptwo.contrastsecurity.com"
+    }
+  ],
+  "paths": {
+    "/ng/{orgUuid}/assess/rules/configs/app/{appId}": {
+      "get": {
+        "summary": "Get all assess rules configurations",
+        "description": "Get all assess rules configurations by application to see which vulnerability rules are enabled",
+        "operationId": "getRules",
+        "parameters": [
+          {
+            "name": "orgUuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Organization UUID"
+          },
+          {
+            "name": "appId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Application ID"
+          },
+          {
+            "name": "filterText",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Filter text"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "title",
+                "-title",
+                "severity",
+                "-severity"
+              ]
+            },
+            "description": "Sort by field"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "rules": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "severity": {
+                            "type": "string"
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": [],
+            "Authorization": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "API-Key"
+      },
+      "Authorization": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "Base64 encoded credentials of 'username:service-key'"
+      }
+    }
+  }
+}

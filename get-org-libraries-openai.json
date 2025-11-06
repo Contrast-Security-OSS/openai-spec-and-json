@@ -1,0 +1,184 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Get Organization Libraries",
+    "description": "API to get libraries at organization level in Contrast Security",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://apptwo.contrastsecurity.com"
+    }
+  ],
+  "paths": {
+    "/ng/{orgUuid}/libraries/filter": {
+      "post": {
+        "summary": "Get organization libraries",
+        "description": "Get all the libraries for the current organization by filters v2",
+        "operationId": "getOrgLibraries",
+        "parameters": [
+          {
+            "name": "orgUuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Organization UUID"
+          },
+          {
+            "name": "expand",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "vulns",
+                  "apps",
+                  "status",
+                  "skip_links"
+                ]
+              }
+            },
+            "description": "Load additional data"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 50
+            },
+            "description": "Limit number of libraries (0-50)"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Offset for pagination"
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "fileName",
+                "-fileName",
+                "score",
+                "-score",
+                "usage",
+                "-usage"
+              ]
+            },
+            "description": "Sort by field"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "apps": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "quickFilter": {
+                    "type": "string",
+                    "enum": [
+                      "ALL",
+                      "VULNERABLE",
+                      "VIOLATION",
+                      "PRIVATE",
+                      "PUBLIC",
+                      "HIGH_RISK"
+                    ]
+                  },
+                  "languages": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "grades": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "severities": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "libraries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": [],
+            "Authorization": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "API-Key"
+      },
+      "Authorization": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "Base64 encoded credentials of 'username:service-key'"
+      }
+    }
+  }
+}

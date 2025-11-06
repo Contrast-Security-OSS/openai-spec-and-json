@@ -1,0 +1,99 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Get Trace HTTP Request",
+    "description": "API to get HTTP request that triggered a vulnerability in Contrast Security",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://apptwo.contrastsecurity.com"
+    }
+  ],
+  "paths": {
+    "/ng/{orgUuid}/traces/{traceUuid}/httprequest": {
+      "get": {
+        "summary": "Get HTTP request source markup",
+        "description": "Get HTTP request source markup associated to a vulnerability instance",
+        "operationId": "getTraceHttpRequest",
+        "parameters": [
+          {
+            "name": "orgUuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Organization UUID"
+          },
+          {
+            "name": "traceUuid",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "Vulnerability/Instance UUID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean"
+                    },
+                    "httpRequest": {
+                      "type": "object",
+                      "properties": {
+                        "method": {
+                          "type": "string"
+                        },
+                        "uri": {
+                          "type": "string"
+                        },
+                        "headers": {
+                          "type": "object"
+                        },
+                        "parameters": {
+                          "type": "object"
+                        },
+                        "body": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "ApiKeyAuth": [],
+            "Authorization": []
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "API-Key"
+      },
+      "Authorization": {
+        "type": "http",
+        "scheme": "basic",
+        "description": "Base64 encoded credentials of 'username:service-key'"
+      }
+    }
+  }
+}

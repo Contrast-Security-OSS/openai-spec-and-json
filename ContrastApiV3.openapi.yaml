@@ -1,0 +1,5977 @@
+components:
+  schemas:
+    AbstractActivity:
+      properties:
+        description:
+          description: Activity description
+          type: string
+        timestamp:
+          description: Time Stamp
+          format: int64
+          type: integer
+        typeId:
+          description: Type Id
+          type: string
+      type: object
+    AccessControlAccountExceptionItem:
+      properties:
+        id:
+          description: Account ID to Exclude
+          format: int64
+          type: integer
+        role:
+          description: Role name
+          type: string
+      type: object
+    AccessControlGroupRequest:
+      properties:
+        name:
+          description: EAC Group Name
+          type: string
+        scope:
+          $ref: '#/components/schemas/AccessControlScopeItem'
+          description: Access Group scope
+        users:
+          description: List of users
+          items:
+            type: string
+          type: array
+      type: object
+    AccessControlOrgExceptionItem:
+      properties:
+        id:
+          description: ID to Exclude
+          type: string
+        role:
+          description: Role name
+          type: string
+      type: object
+    AccessControlOrgRequest:
+      properties:
+        name:
+          description: EAC Group Name
+          type: string
+        scopes:
+          description: List of scopes
+          items:
+            $ref: '#/components/schemas/AccessControlOrgScopesItem'
+          type: array
+        users:
+          description: List of users
+          items:
+            type: string
+          type: array
+      type: object
+    AccessControlOrgScopesItem:
+      properties:
+        app:
+          $ref: '#/components/schemas/BaseAccessAppItem'
+          description: EAC Application Item
+        org:
+          $ref: '#/components/schemas/BaseAccessOrgItem'
+          description: EAC Organization Item
+      type: object
+    AccessControlScopeItem:
+      properties:
+        account_scope:
+          $ref: '#/components/schemas/BaseAccessAccountItem'
+          description: EAC Account Item
+        app_scope:
+          $ref: '#/components/schemas/BaseAccessAppItem'
+          description: EAC Application Item
+      type: object
+    AccessGroupAppScopeResource:
+      properties:
+        applications:
+          description: List of applications
+          items:
+            $ref: '#/components/schemas/AccessGroupApplicationResource'
+          type: array
+        onboard_role:
+          description: The Applications Onboard Role
+          type: string
+        role:
+          description: Role Resource
+          type: string
+      type: object
+    AccessGroupApplicationResource:
+      properties:
+        applications:
+          description: Applications Resource
+          items:
+            $ref: '#/components/schemas/ApplicationIdentityResource'
+          type: array
+        noAccess:
+          description: If No Access is enabled
+          type: boolean
+        role:
+          $ref: '#/components/schemas/RoleResource'
+          description: Role Resource
+      type: object
+    AccessGroupApplicationRoleResource:
+      properties:
+        application:
+          $ref: '#/components/schemas/ApplicationIdentityResource'
+          description: Application Resource
+        groups:
+          description: groups
+          items:
+            type: string
+          type: array
+        noAccess:
+          description: If No Access is enabled
+          type: boolean
+        role:
+          description: Role
+          type: string
+      type: object
+    AccessGroupApplicationsResource:
+      properties:
+        applications:
+          description: List of Applications
+          items:
+            $ref: '#/components/schemas/ApplicationIdentityResource'
+          type: array
+      type: object
+    AccessGroupBaseResource:
+      properties:
+        access_level:
+          description: Access level
+          enum:
+          - SYSTEM
+          - ORGANIZATIONAL
+          type: string
+        group_id:
+          description: Group ID
+          format: int64
+          type: integer
+        name:
+          description: Group Name
+          type: string
+        organizations:
+          description: Set of organizations
+          items:
+            type: string
+          type: array
+        readonly:
+          description: Is group read-only
+          type: boolean
+      type: object
+    AccessGroupOrgScopeResource:
+      properties:
+        organization:
+          $ref: '#/components/schemas/OrganizationBaseResource'
+          description: Organization Resource
+        role:
+          $ref: '#/components/schemas/RoleResource'
+          description: Role Resource
+      type: object
+    AccessGroupOrganizationResource:
+      properties:
+        access_level:
+          description: Access level
+          enum:
+          - SYSTEM
+          - ORGANIZATIONAL
+          type: string
+        accounts:
+          description: List of account roles
+          items:
+            $ref: '#/components/schemas/AccessControlAccountExceptionItem'
+          type: array
+        app_role:
+          description: Application role
+          type: string
+        applications:
+          description: List of applications
+          items:
+            $ref: '#/components/schemas/AccessGroupApplicationResource'
+          type: array
+        group_id:
+          description: Group id
+          format: int64
+          type: integer
+        name:
+          description: Group Name
+          type: string
+        onboard_role:
+          description: Onboard role
+          type: string
+        readonly:
+          description: If the Group is Read-only
+          type: boolean
+        users:
+          description: List of users
+          items:
+            $ref: '#/components/schemas/UserBaseResource'
+          type: array
+      type: object
+    AccessGroupOrganizationRoleResource:
+      properties:
+        noAccess:
+          description: If No access is enabled
+          type: boolean
+        organization:
+          $ref: '#/components/schemas/OrganizationBaseResource'
+          description: Organization Resource
+        role:
+          description: Role
+          type: string
+      type: object
+    AccessGroupResource:
+      properties:
+        access_level:
+          description: Access level
+          enum:
+          - SYSTEM
+          - ORGANIZATIONAL
+          type: string
+        accounts:
+          description: List of account roles
+          items:
+            $ref: '#/components/schemas/AccessControlAccountExceptionItem'
+          type: array
+        applications:
+          description: List of all application that have access in this group
+          items:
+            $ref: '#/components/schemas/AccessGroupApplicationRoleResource'
+          type: array
+        group_id:
+          description: Group ID
+          format: int64
+          type: integer
+        is_onboarded_to_group:
+          description: Whether Application access is onboarded to group
+          type: boolean
+        name:
+          description: Group Name
+          type: string
+        readonly:
+          description: Is group read-only
+          type: boolean
+        role:
+          description: Role for all the applications
+          type: string
+        total_users:
+          description: Number of users in this group
+          format: int64
+          type: integer
+      type: object
+    AccessGroupsResponse:
+      properties:
+        groups:
+          description: List of EAC Group Resource
+          items:
+            $ref: '#/components/schemas/AccessGroupBaseResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ActiveAttackSummaryResponse:
+      properties:
+        attacks:
+          description: Total number of active attacks
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        severity:
+          description: The most severe attack status for all active attacks
+          enum:
+          - BLOCKED
+          - PROBED
+          - EXPLOITED
+          - BLOCKED_PERIMETER
+          - PROBED_PERIMETER
+          - SUSPICIOUS
+          type: string
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ActivityResponse:
+      properties:
+        activities:
+          description: List of activities
+          items:
+            $ref: '#/components/schemas/AbstractActivity'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AgentLanguageResponse:
+      properties:
+        display:
+          description: Agent language display value
+          type: string
+        key:
+          description: Agent language key
+          type: string
+        value:
+          description: Agent language value
+          type: string
+      type: object
+    AgentMetadataFieldConfiguration:
+      properties:
+        agentLabel:
+          description: Metadata field label
+          type: string
+        value:
+          description: Metadata field value
+          type: string
+      type: object
+    AgentMetadataRequest:
+      properties:
+        metadata:
+          description: List of Agent Metadata values
+          items:
+            $ref: '#/components/schemas/AgentMetadataFieldConfiguration'
+          type: array
+      type: object
+    AgentSessionDeltaResponse:
+      properties:
+        details:
+          description: List of message details
+          items:
+            type: string
+          type: array
+        message:
+          description: Response message
+          type: string
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        total:
+          description: total number of vulnerabilities for pagination purposes
+          format: int64
+          type: integer
+        vulnerabilities:
+          description: List of vulnerabilities
+          items:
+            $ref: '#/components/schemas/VulnerabilityResource'
+          type: array
+      type: object
+    AgentSessionMetadataOpenApiRequest:
+      properties:
+        label:
+          description: ''
+          type: string
+        values:
+          description: List of values
+          items:
+            type: string
+          type: array
+      type: object
+    AgentSessionResource:
+      properties:
+        agentSessionId:
+          description: ''
+          type: string
+        createdDate:
+          description: ''
+          format: date-time
+          type: string
+        metadataSessions:
+          description: ''
+          items:
+            $ref: '#/components/schemas/SessionMetadataResource'
+          type: array
+        sessionStatus:
+          description: ''
+          enum:
+          - OPEN
+          - CLOSED
+          type: string
+      type: object
+    AgentSessionResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        session_id:
+          description: Session ID
+          type: string
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AgentSessionsResponse:
+      properties:
+        agentSessions:
+          description: Agent Sessions
+          items:
+            $ref: '#/components/schemas/AgentSessionResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        total:
+          description: total number of agent sessions
+          format: int32
+          type: integer
+      type: object
+    AgentVersionsResponse:
+      properties:
+        agents:
+          additionalProperties:
+            type: string
+          description: List of agents
+          type: object
+        availableHostInstallerAgents:
+          description: List of available agents for host installer based on arch
+          items:
+            type: string
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AgileCentralBugtrackerFieldsRequest:
+      properties:
+        all_applications:
+          description: All applications selected
+          type: boolean
+        app_criterion:
+          description: Application importance or applications selected
+          type: boolean
+        applications:
+          description: List of application Ids
+          items:
+            type: string
+          type: array
+        assignee:
+          description: Assignee
+          type: string
+        auto_create_tickets_all_rules:
+          description: Whether all rules selected for creating tickets automatically
+          type: boolean
+        auto_create_tickets_enabled:
+          description: Whether creating tickets automatically is enabled
+          type: boolean
+        auto_create_tickets_rules:
+          description: List of rules for creating tickets automatically
+          items:
+            type: string
+          type: array
+        auto_create_tickets_severities:
+          description: List of rule severities for creating tickets automatically
+          items:
+            enum:
+            - NOTE
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        bugtracker_id:
+          description: Bugtracker ID
+          format: int64
+          type: integer
+        credentials:
+          $ref: '#/components/schemas/BugtrackerCredentialsRequest'
+          description: New set of Bugtracker credentials
+        credentials_id:
+          description: Id of the used credentials set
+          type: string
+        fields:
+          description: List of Agile Central fields
+          items:
+            $ref: '#/components/schemas/AgileCentralFieldResource'
+          type: array
+        host:
+          description: Host
+          type: string
+        importance:
+          description: app importance
+          items:
+            type: string
+          type: array
+        issue_type:
+          description: Default issue type
+          type: string
+        name:
+          description: Bugtracker Name
+          type: string
+        password:
+          description: Password
+          type: string
+        priority_critical:
+          description: Priority critical
+          type: string
+        priority_field_available:
+          description: Is priority field available?
+          type: boolean
+        priority_high:
+          description: Priority high
+          type: string
+        priority_low:
+          description: Priority low
+          type: string
+        priority_medium:
+          description: Priority medium
+          type: string
+        priority_note:
+          description: Priority note
+          type: string
+        project:
+          description: Project
+          type: string
+        username:
+          description: Username
+          type: string
+      type: object
+    AgileCentralBugtrackerSettingsVulnerabilityResource:
+      properties:
+        environments:
+          description: List of Agile Central environments
+          items:
+            type: string
+          type: array
+        priorities:
+          description: List of Agile Central priorities
+          items:
+            type: string
+          type: array
+        states:
+          description: List of Agile Central states
+          items:
+            type: string
+          type: array
+      type: object
+    AgileCentralBugtrackerVulnerabilityResource:
+      properties:
+        all_applications:
+          description: Is all applications selected?
+          type: boolean
+        credentials_id:
+          description: Bugtracker credentials id
+          type: string
+        fields:
+          description: List of customized fields
+          items:
+            $ref: '#/components/schemas/AgileCentralFieldResource'
+          type: array
+        priority_critical:
+          description: Priority critical
+          type: string
+        priority_high:
+          description: Priority high
+          type: string
+        priority_low:
+          description: Priority low
+          type: string
+        priority_medium:
+          description: Priority medium
+          type: string
+        priority_note:
+          description: Priority note
+          type: string
+        project:
+          description: Project
+          type: string
+      type: object
+    AgileCentralBugtrackerVulnerabilityResponse:
+      properties:
+        bugtracker:
+          $ref: '#/components/schemas/AgileCentralBugtrackerVulnerabilityResource'
+          description: Agile Central configuration
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        settings:
+          $ref: '#/components/schemas/AgileCentralBugtrackerSettingsVulnerabilityResource'
+          description: Settings for Agile Central bugtracker
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AgileCentralFieldResource:
+      properties:
+        items:
+          description: Field items
+          type: string
+        key:
+          description: Field key
+          type: string
+        type:
+          description: Field type
+          type: string
+        value:
+          description: Field value
+          type: string
+      type: object
+    AlertAttackRequest:
+      properties:
+        allAppsEnabled:
+          description: Is All Application Enabled
+          type: boolean
+        allUsers:
+          description: Is All Users Enabled
+          type: boolean
+        apps:
+          description: List of Application IDs
+          items:
+            type: string
+          type: array
+        description:
+          description: Description
+          type: string
+        name:
+          description: Alert Attack Name
+          type: string
+        recipients:
+          description: List of recipients
+          items:
+            type: string
+          type: array
+        tags:
+          description: List of application tags
+          items:
+            type: string
+          type: array
+        triggers:
+          description: List of triggers
+          items:
+            $ref: '#/components/schemas/AlertAttackTriggerRequest'
+          type: array
+        url:
+          description: URL
+          type: string
+      type: object
+    AlertAttackResource:
+      properties:
+        alert_id:
+          description: Alert ID
+          type: string
+        allAppsEnabled:
+          description: Enable all apps
+          type: boolean
+        allUsers:
+          description: Enable for all users
+          type: boolean
+        apps:
+          description: List of Applications
+          items:
+            $ref: '#/components/schemas/ApplicationAlertResource'
+          type: array
+        description:
+          description: Description
+          type: string
+        enabled:
+          description: Enabled
+          type: boolean
+        last_send_time:
+          description: Last send time
+          format: int64
+          type: integer
+        name:
+          description: Alert Attack Name
+          type: string
+        tags:
+          description: List of application tags
+          items:
+            type: string
+          type: array
+        triggers:
+          description: List of triggers
+          items:
+            $ref: '#/components/schemas/AlertAttackTriggerResource'
+          type: array
+        type:
+          description: Alert type
+          enum:
+          - VULNERABILITY
+          - ATTACK
+          type: string
+        url:
+          description: URL
+          type: string
+        users:
+          description: List of TeamServer users recipients
+          items:
+            $ref: '#/components/schemas/UserBaseResource'
+          type: array
+      type: object
+    AlertAttackResponse:
+      properties:
+        alert:
+          $ref: '#/components/schemas/AlertAttackResource'
+          description: Alert Resource
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AlertAttackTriggerIntervalResource:
+      properties:
+        label:
+          description: Alert Trigger Interval Label
+          type: string
+        name:
+          description: Alert Trigger Interval Name
+          type: string
+        value:
+          description: Alert Trigger Interval Value
+          format: int32
+          type: integer
+      type: object
+    AlertAttackTriggerRequest:
+      properties:
+        intervals:
+          description: List of intervals
+          items:
+            enum:
+            - ONE_HOUR
+            - EIGHT_HOURS
+            - ONE_DAY
+            type: string
+          type: array
+        status:
+          description: List of status
+          items:
+            enum:
+            - BLOCKED
+            - PROBED
+            - EXPLOITED
+            - BLOCKED_PERIMETER
+            - PROBED_PERIMETER
+            - SUSPICIOUS
+            type: string
+          type: array
+        trigger:
+          description: Trigger type
+          enum:
+          - NEW_ATTACK
+          - END_ATTACK
+          - CHANGE_STATUS
+          - EXPIRED_BLACKLIST
+          type: string
+      type: object
+    AlertAttackTriggerResource:
+      properties:
+        label:
+          description: Alert Trigger Label
+          type: string
+        name:
+          description: Alert Trigger Name
+          type: string
+        trigger_intervals:
+          description: List of Alert Trigger Intervals
+          items:
+            $ref: '#/components/schemas/AlertAttackTriggerIntervalResource'
+          type: array
+        trigger_status:
+          description: List of Alert Trigger Status
+          items:
+            $ref: '#/components/schemas/AlertAttackTriggerStatusResource'
+          type: array
+        value:
+          description: Alert Trigger Value
+          format: int32
+          type: integer
+      type: object
+    AlertAttackTriggerStatusResource:
+      properties:
+        label:
+          description: Alert Trigger Status Label
+          type: string
+        name:
+          description: Alert Trigger Status Name
+          type: string
+        value:
+          description: Alert Trigger Status Value
+          format: int32
+          type: integer
+      type: object
+    AlertConditionResource:
+      properties:
+        condition:
+          description: Condition
+          type: string
+        detail:
+          description: Detail
+          type: string
+        qualifier:
+          description: Qualifier
+          type: string
+      type: object
+    AlertRequest:
+      properties:
+        allUsers:
+          description: Is notification enabled for all Users?
+          type: boolean
+        apps:
+          description: List of application Ids
+          items:
+            type: string
+          type: array
+        conditions:
+          description: List of conditions
+          items:
+            $ref: '#/components/schemas/AlertConditionResource'
+          type: array
+        description:
+          description: Description
+          type: string
+        frequency:
+          description: Frequency
+          type: string
+        name:
+          description: Notification Name
+          type: string
+        recipients:
+          description: List of recipients
+          items:
+            type: string
+          type: array
+        tags:
+          description: List of application tags
+          items:
+            type: string
+          type: array
+      type: object
+    AlertResource:
+      properties:
+        alert_id:
+          description: Alert ID
+          type: string
+        allAppsEnabled:
+          description: Enable all applications
+          type: boolean
+        allUsers:
+          description: Enable for all users
+          type: boolean
+        apps:
+          description: List of applications
+          items:
+            $ref: '#/components/schemas/ApplicationAlertResource'
+          type: array
+        conditions:
+          description: List of conditions
+          items:
+            $ref: '#/components/schemas/AlertConditionResource'
+          type: array
+        description:
+          description: Description
+          type: string
+        enabled:
+          description: Enabled
+          type: boolean
+        frequency:
+          description: Frequency
+          type: string
+        last_send_time:
+          description: Last send time
+          format: int64
+          type: integer
+        name:
+          description: Alert Name
+          type: string
+        recipients:
+          description: List of recipients
+          items:
+            type: string
+          type: array
+        tags:
+          description: List of application tags
+          items:
+            type: string
+          type: array
+        triggers:
+          description: List of triggers
+          items:
+            $ref: '#/components/schemas/AlertAttackTriggerResource'
+          type: array
+        type:
+          description: Alert type
+          enum:
+          - VULNERABILITY
+          - ATTACK
+          type: string
+        users:
+          description: List of TeamServer users recipients
+          items:
+            $ref: '#/components/schemas/UserBaseResource'
+          type: array
+      type: object
+    AlertResponse:
+      properties:
+        alert:
+          $ref: '#/components/schemas/AlertResource'
+          description: Alert Resource
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AlertsAttackResponse:
+      properties:
+        alerts:
+          description: List of Attack Alert  Resources
+          items:
+            $ref: '#/components/schemas/AlertAttackResource'
+          type: array
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AlertsAttacksTriggerResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        triggers:
+          description: List of alerts attacks triggers
+          items:
+            $ref: '#/components/schemas/AlertAttackTriggerResource'
+          type: array
+      type: object
+    AlertsResponse:
+      properties:
+        alerts:
+          description: List of Alert Resources
+          items:
+            $ref: '#/components/schemas/AlertResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AllowedOrganizationsResponse:
+      properties:
+        count:
+          description: Number of organizations
+          format: int32
+          type: integer
+        org_disabled:
+          description: List of disabled organizations
+          items:
+            $ref: '#/components/schemas/OrganizationResource'
+          type: array
+        organizations:
+          description: List of organizations
+          items:
+            $ref: '#/components/schemas/OrganizationResource'
+          type: array
+      type: object
+    AppAttackTopResponse:
+      properties:
+        applicationAttacks:
+          description: List of application attacks
+          items:
+            $ref: '#/components/schemas/AttackApplicationTopResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AppNearExpirationLicenseResource:
+      properties:
+        app_id:
+          description: Application ID
+          type: string
+        expiration:
+          description: Expiration date
+          format: date-time
+          type: string
+        name:
+          description: Application name
+          type: string
+      type: object
+    AppOnboardingPreferenceResponse:
+      properties:
+        app_onboarding:
+          description: If the user has finished the application onboarding wizard
+            before
+          type: boolean
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationAgentSessionMetadataRequest:
+      properties:
+        label:
+          description: metadata field label
+          type: string
+        value:
+          description: metadata field value
+          type: string
+      type: object
+    ApplicationAlertResource:
+      properties:
+        app_id:
+          description: Application Alert Id
+          type: string
+        archived:
+          description: Is archived?
+          type: boolean
+        name:
+          description: Application Alert Name
+          type: string
+      type: object
+    ApplicationAssessRuleEnvConfigBulkRequest:
+      properties:
+        dev_enabled:
+          description: Is development enabled
+          type: boolean
+        prod_enabled:
+          description: Is production enabled
+          type: boolean
+        qa_enabled:
+          description: Is QA enabled
+          type: boolean
+        rule_names:
+          description: List of rule names
+          items:
+            type: string
+          type: array
+      type: object
+    ApplicationAssessRuleEnvConfigRequest:
+      properties:
+        enabled:
+          description: Is environment enabled
+          type: boolean
+        environment:
+          description: Server Environment
+          enum:
+          - DEVELOPMENT
+          - QA
+          - PRODUCTION
+          type: string
+        rule_name:
+          description: Rule name
+          type: string
+      type: object
+    ApplicationAssessRuleEnvConfigResource:
+      properties:
+        dev_enabled:
+          description: Assess rule enabled for develop environment
+          type: boolean
+        prod_enabled:
+          description: Assess rule enabled for production environment
+          type: boolean
+        qa_enabled:
+          description: Assess rule enabled for QA environment
+          type: boolean
+        ruleSeverityLabel:
+          description: Translated Rule Severity
+          type: string
+        rule_description:
+          description: Rule description
+          type: string
+        rule_name:
+          description: Rule name
+          type: string
+        rule_severity:
+          description: Rule Severity
+          type: string
+        rule_title:
+          description: Rule title
+          type: string
+      type: object
+    ApplicationAssessRuleEnvConfigsResponse:
+      properties:
+        configs:
+          description: List of assess rule environment configurations by application
+          items:
+            $ref: '#/components/schemas/ApplicationAssessRuleEnvConfigResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationAttackInfoResource:
+      properties:
+        app_id:
+          description: Application id
+          type: string
+        app_license:
+          description: Application License
+          type: object
+        attack_status:
+          description: Attack status
+          enum:
+          - PROBED
+          - EXPLOITED
+          type: string
+        child:
+          description: Is application child
+          type: boolean
+        context_path:
+          description: Application context path
+          type: string
+        first_seen:
+          description: Application first time seen
+          format: int64
+          type: integer
+        importance:
+          description: Application Importance
+          format: int32
+          type: integer
+        importance_description:
+          description: Application Importance Description
+          enum:
+          - UNIMPORTANT
+          - LOW
+          - MEDIUM
+          - HIGH
+          - CRITICAL
+          type: string
+        language:
+          description: Application language
+          type: string
+        last_seen:
+          description: Time last seen
+          format: int64
+          type: integer
+        license_level:
+          description: License Level
+          enum:
+          - ReadOnly
+          - Unlicensed
+          - Licensed
+          type: string
+        master:
+          description: Is application master
+          type: boolean
+        metadataEntities:
+          description: List of metadata entities
+          items:
+            $ref: '#/components/schemas/MetadataDTO'
+          type: array
+        name:
+          description: Application name
+          type: string
+        organization:
+          $ref: '#/components/schemas/OrganizationBaseResource'
+          description: Organization Resource
+        parent_app_id:
+          description: Application parent ID
+          type: string
+        primary:
+          description: Is application primary
+          type: boolean
+        roles:
+          description: List of allowed roles
+          items:
+            type: string
+          type: array
+        servers:
+          description: Application servers
+          items:
+            $ref: '#/components/schemas/ServerBaseResource'
+          type: array
+        status:
+          description: Application status
+          type: string
+        total_modules:
+          description: Number of app modules
+          format: int64
+          type: integer
+      type: object
+    ApplicationAttackResource:
+      properties:
+        attack_label:
+          description: Attack label
+          type: string
+        attackers:
+          description: List of attackers
+          items:
+            type: string
+          type: array
+        end_time:
+          description: End time
+          format: int64
+          type: integer
+        rate:
+          description: Attack rate
+          enum:
+          - LOW
+          - MEDIUM
+          - HEAVY
+          type: string
+        servers:
+          description: List of Server Resources
+          items:
+            $ref: '#/components/schemas/NgServerAttackApplicationResource'
+          type: array
+        severity:
+          description: Severity code
+          enum:
+          - LOW
+          - MEDIUM
+          - HIGH
+          type: string
+        source:
+          description: IP Source
+          type: string
+        start_time:
+          description: Start time
+          format: int64
+          type: integer
+        status:
+          description: Attack status
+          enum:
+          - BLOCKED
+          - PROBED
+          - EXPLOITED
+          - BLOCKED_PERIMETER
+          - PROBED_PERIMETER
+          - SUSPICIOUS
+          type: string
+        type:
+          description: Attack type
+          enum:
+          - MANUAL
+          - AUTOMATED
+          type: string
+        uuid:
+          description: Attack UUID
+          type: string
+        volume:
+          description: Volume
+          format: int64
+          type: integer
+      type: object
+    ApplicationAttacksResponse:
+      properties:
+        attacks:
+          description: List of attacks
+          items:
+            $ref: '#/components/schemas/ApplicationAttackResource'
+          type: array
+        importance:
+          description: Application Importance
+          type: string
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        status:
+          description: Attack status
+          enum:
+          - BLOCKED
+          - PROBED
+          - EXPLOITED
+          - BLOCKED_PERIMETER
+          - PROBED_PERIMETER
+          - SUSPICIOUS
+          type: string
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationBaseResource:
+      properties:
+        app_id:
+          description: Application id
+          type: string
+        child:
+          description: Is application child
+          type: boolean
+        language:
+          description: Application language
+          type: string
+        master:
+          description: Is application master
+          type: boolean
+        name:
+          description: Application name
+          type: string
+        parent_app_id:
+          description: Application parent ID
+          type: string
+        primary:
+          description: Is application primary
+          type: boolean
+        roles:
+          description: List of allowed roles
+          items:
+            type: string
+          type: array
+        total_modules:
+          description: Number of app modules
+          format: int64
+          type: integer
+      type: object
+    ApplicationBulkTagUpdateRequest:
+      properties:
+        addTags:
+          description: List of tags to add
+          items:
+            type: string
+          type: array
+        filters:
+          $ref: '#/components/schemas/ApplicationBulkUpdateRequest'
+          description: Filters that describe the applications to tag
+        removeTags:
+          description: List of tags to remove
+          items:
+            type: string
+          type: array
+      type: object
+    ApplicationBulkUpdateRequest:
+      properties:
+        appImportances:
+          description: List of application importances
+          items:
+            enum:
+            - UNIMPORTANT
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        environment:
+          description: Server Environment
+          items:
+            enum:
+            - DEVELOPMENT
+            - QA
+            - PRODUCTION
+            type: string
+          type: array
+        excludedApplications:
+          description: Application IDs to Exclude
+          items:
+            type: string
+          type: array
+        filterCompliance:
+          description: Filter compliance policies
+          items:
+            type: string
+          type: array
+        filterLanguages:
+          description: Filter languages
+          items:
+            type: string
+          type: array
+        filterServers:
+          description: Filter servers
+          items:
+            type: string
+          type: array
+        filterTags:
+          description: Filter tags
+          items:
+            type: string
+          type: array
+        filterTechs:
+          description: Filter techs
+          items:
+            type: string
+          type: array
+        filterText:
+          description: Filter Text
+          type: string
+        filterVulnSeverities:
+          description: Filter vulnerability severities
+          items:
+            enum:
+            - NOTE
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        metadataFilters:
+          description: Custom metadata filter groups selected
+          items:
+            $ref: '#/components/schemas/MetadataFilter'
+          type: array
+        quickFilter:
+          description: Quick Filter
+          enum:
+          - all
+          - online
+          - offline
+          - merged
+          - licensed
+          - unlicensed
+          - high-risk
+          - incomplete-protection
+          - violation
+          - archived
+          type: string
+        scoreLetterGrades:
+          description: List of application score letter grades
+          items:
+            enum:
+            - A
+            - B
+            - C
+            - D
+            - F
+            - UNKNOWN
+            type: string
+          type: array
+      type: object
+    ApplicationBulkUpdateResponse:
+      properties:
+        affected:
+          description: The number of applications that were updated
+          format: int32
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationComponentsResponse:
+      properties:
+        components:
+          description: List of components
+          items:
+            $ref: '#/components/schemas/ComponentView'
+          type: array
+        count:
+          description: Count
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationCoverageResponse:
+      properties:
+        count:
+          description: Total number of urls
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        urls:
+          description: List of urls
+          items:
+            $ref: '#/components/schemas/ApplicationURLEntryResource'
+          type: array
+      type: object
+    ApplicationCoverageStatsResponse:
+      properties:
+        http_calls:
+          description: Http calls
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        queries:
+          description: Queries
+          format: int64
+          type: integer
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        traces:
+          description: Total traces
+          format: int64
+          type: integer
+        uris:
+          description: Urls
+          format: int64
+          type: integer
+      type: object
+    ApplicationCustomAgentSessionsTotalResponse:
+      properties:
+        customTotal:
+          description: total number of custom agent sessions
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationFilterCatalogDetailsResponse:
+      properties:
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        filters:
+          description: List of available filters for context
+          items:
+            $ref: '#/components/schemas/ApplicationFilterItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationFilterCatalogResponse:
+      properties:
+        catalog:
+          description: List of catalogs
+          items:
+            enum:
+            - TAGS
+            - LANGUAGES
+            - TECHNOLOGIES
+            - SERVERS
+            - COMPLIANCE
+            - SERVER_ENVIRONMENTS
+            - OPEN_VULNERABILITY_SEVERITY
+            - APPLICATION_IMPORTANCE
+            - SCORES
+            type: string
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationFilterItem:
+      properties:
+        count:
+          description: Count
+          format: int64
+          type: integer
+        keycode:
+          description: Key code
+          type: string
+        label:
+          description: Label
+          type: string
+        tooltip:
+          description: Tooltip
+          type: string
+      type: object
+    ApplicationGroupsResponse:
+      properties:
+        groups:
+          description: List of groups
+          items:
+            type: string
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationHistoryAttacksResponse:
+      properties:
+        items:
+          description: List of Attack Snapshots
+          items:
+            type: object
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationIdentityResource:
+      properties:
+        app_id:
+          description: Application id
+          type: string
+        child:
+          description: Is application child
+          type: boolean
+        context_path:
+          description: Application context path
+          type: string
+        first_seen:
+          description: Application first time seen
+          format: int64
+          type: integer
+        importance:
+          description: Application Importance
+          format: int32
+          type: integer
+        importance_description:
+          description: Application Importance Description
+          enum:
+          - UNIMPORTANT
+          - LOW
+          - MEDIUM
+          - HIGH
+          - CRITICAL
+          type: string
+        language:
+          description: Application language
+          type: string
+        last_seen:
+          description: Time last seen
+          format: int64
+          type: integer
+        license_level:
+          description: License Level
+          enum:
+          - ReadOnly
+          - Unlicensed
+          - Licensed
+          type: string
+        master:
+          description: Is application master
+          type: boolean
+        metadataEntities:
+          description: List of metadata entities
+          items:
+            $ref: '#/components/schemas/MetadataDTO'
+          type: array
+        name:
+          description: Application name
+          type: string
+        organization:
+          $ref: '#/components/schemas/OrganizationBaseResource'
+          description: Organization Resource
+        parent_app_id:
+          description: Application parent ID
+          type: string
+        primary:
+          description: Is application primary
+          type: boolean
+        roles:
+          description: List of allowed roles
+          items:
+            type: string
+          type: array
+        servers:
+          description: Application servers
+          items:
+            $ref: '#/components/schemas/ServerBaseResource'
+          type: array
+        status:
+          description: Application status
+          type: string
+        total_modules:
+          description: Number of app modules
+          format: int64
+          type: integer
+      type: object
+    ApplicationImportanceRequest:
+      properties:
+        importance:
+          description: Application Importance
+          format: int32
+          type: integer
+      type: object
+    ApplicationLatestAgentSessionResponse:
+      properties:
+        agentSession:
+          $ref: '#/components/schemas/AgentSessionResource'
+          description: ''
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationLicenseResource:
+      properties:
+        end:
+          description: End time
+          format: int64
+          type: integer
+        level:
+          description: Service level
+          enum:
+          - Unlicensed
+          - Licensed
+          - ReadOnly
+          type: string
+        near_expiration:
+          description: License near expiration
+          type: boolean
+        start:
+          description: Start time
+          format: int64
+          type: integer
+      type: object
+    ApplicationLicenseResponse:
+      properties:
+        license:
+          $ref: '#/components/schemas/ApplicationLicenseResource'
+          description: License
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationListRequest:
+      properties:
+        apps:
+          description: List of applications IDs
+          items:
+            type: string
+          type: array
+      type: object
+    ApplicationModuleResource:
+      properties:
+        app_id:
+          description: Application ID
+          type: string
+        archived:
+          description: Archived
+          type: boolean
+        level:
+          description: Service level
+          enum:
+          - Unlicensed
+          - Licensed
+          - ReadOnly
+          type: string
+        name:
+          description: Application name
+          type: string
+        path:
+          description: Application path
+          type: string
+        short_name:
+          description: Short name
+          type: string
+        size_shorthand:
+          description: Total LoC shorthand
+          type: string
+      type: object
+    ApplicationNameResource:
+      properties:
+        app_id:
+          description: Application id
+          type: string
+        name:
+          description: Application name
+          type: string
+      type: object
+    ApplicationProtectResource:
+      properties:
+        isCompletelyUninstrumented:
+          description: Indicates if this application is completely uninstrumented
+            by Protect
+          type: boolean
+      type: object
+    ApplicationRequest:
+      properties:
+        applications:
+          description: Array of applications
+          items:
+            type: string
+          type: array
+      type: object
+    ApplicationResource:
+      properties:
+        appArchived:
+          description: ''
+          type: boolean
+        appContext:
+          description: ''
+          type: string
+        appDisplayName:
+          description: ''
+          type: string
+        appId:
+          description: ''
+          type: string
+        appLanguage:
+          description: ''
+          enum:
+          - JAVA
+          - DOTNET
+          - NODE
+          - RUBY
+          - PROXY
+          - PYTHON
+          - DOTNET_CORE
+          - GO
+          - PHP
+          type: string
+        appName:
+          description: ''
+          type: string
+        parentAppId:
+          description: ''
+          type: string
+      type: object
+    ApplicationResponse:
+      properties:
+        application:
+          $ref: '#/components/schemas/ApplicationResource'
+          description: Application Resource
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationRolesResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        roles:
+          description: Collection of roles
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationServerProtectionResource:
+      properties:
+        protect:
+          description: Total Protected Production Servers
+          format: int64
+          type: integer
+        total:
+          description: Total Production Servers
+          format: int64
+          type: integer
+      type: object
+    ApplicationServerResource:
+      properties:
+        app_id:
+          description: Application ID
+          type: string
+        app_instrumentation_state:
+          description: App instrumentation state
+          type: boolean
+        archived:
+          description: Is application archived
+          type: boolean
+        has_instrumentation_conflict:
+          description: Application has an instrumentation conflict in this server
+          type: boolean
+        importance:
+          description: Application Importance
+          format: int32
+          type: integer
+        importance_description:
+          description: Application Importance Description
+          enum:
+          - UNIMPORTANT
+          - LOW
+          - MEDIUM
+          - HIGH
+          - CRITICAL
+          type: string
+        language:
+          description: Application language
+          type: string
+        license_level:
+          description: The application license level
+          enum:
+          - ReadOnly
+          - Unlicensed
+          - Licensed
+          type: string
+        master:
+          description: Is application master
+          type: boolean
+        metadataEntities:
+          description: List of metadata entities
+          items:
+            $ref: '#/components/schemas/MetadataDTO'
+          type: array
+        name:
+          description: Application name
+          type: string
+        parentApplicationId:
+          description: Parent Application ID
+          type: string
+        path:
+          description: Application path
+          type: string
+        primary:
+          description: Is application primary
+          type: boolean
+        total_modules:
+          description: Number of app modules
+          format: int64
+          type: integer
+      type: object
+    ApplicationServerSettingsEnvironmentResponse:
+      properties:
+        assessment:
+          description: Assessment enabled for all servers
+          type: boolean
+        environment:
+          description: Environment name
+          enum:
+          - DEVELOPMENT
+          - QA
+          - PRODUCTION
+          type: string
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        protection:
+          description: Protection enabled for all servers
+          type: boolean
+        servers:
+          description: List of servers settings
+          items:
+            $ref: '#/components/schemas/ApplicationServerSettingsResource'
+          type: array
+        servers_assessment:
+          description: Number of servers with assessment enabled
+          format: int64
+          type: integer
+        servers_protection:
+          description: Number of servers with protection enabled
+          format: int64
+          type: integer
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        total_servers:
+          description: Number of servers
+          format: int64
+          type: integer
+      type: object
+    ApplicationServerSettingsResource:
+      properties:
+        assess:
+          description: Assessment enabled
+          type: boolean
+        defend:
+          description: Protection enabled
+          type: boolean
+        has_instrumentation_conflict:
+          description: An application has an instrumentation conflict with the server
+          type: boolean
+        name:
+          description: name
+          type: string
+        server_id:
+          description: Server id
+          format: int64
+          type: integer
+      type: object
+    ApplicationServerSettingsResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        serverSettingsEnvironment:
+          description: List of servers settings by environment
+          items:
+            $ref: '#/components/schemas/ApplicationServerSettingsEnvironmentResponse'
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        total_assessment:
+          description: Total number of servers with assessment enabled
+          format: int64
+          type: integer
+        total_protection:
+          description: Total number of servers with protection enabled
+          format: int64
+          type: integer
+        total_protection_servers:
+          description: Total number of servers with protection license
+          format: int64
+          type: integer
+        total_servers:
+          description: Total number of servers
+          format: int64
+          type: integer
+      type: object
+    ApplicationServersBreakdownResponse:
+      properties:
+        count:
+          description: Total Applications
+          format: int64
+          type: integer
+        development:
+          description: Number of servers in development
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        production:
+          description: Number of servers in production
+          format: int64
+          type: integer
+        protected_development:
+          description: Number of protected servers in development
+          format: int64
+          type: integer
+        protected_production:
+          description: Number of protected servers in production
+          format: int64
+          type: integer
+        protected_qa:
+          description: Number of protected servers in qa
+          format: int64
+          type: integer
+        qa:
+          description: Number of servers in qa
+          format: int64
+          type: integer
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationServersResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        servers:
+          description: Number of servers
+          format: int64
+          type: integer
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationSessionResponse:
+      properties:
+        agentSession:
+          $ref: '#/components/schemas/AgentSessionResource'
+          description: ''
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationSettingsRequest:
+      properties:
+        code:
+          description: Code
+          type: string
+        display_name:
+          description: Display name
+          type: string
+        importance:
+          description: Application Importance
+          format: int32
+          type: integer
+        notes:
+          description: Notes
+          type: string
+        override_url:
+          description: Override URL
+          type: string
+      type: object
+    ApplicationShortFilterResponse:
+      properties:
+        applications:
+          description: List of short applications
+          items:
+            $ref: '#/components/schemas/ApplicationShortResource'
+          type: array
+        count:
+          description: Count
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationShortResource:
+      properties:
+        app_id:
+          description: Application ID
+          type: string
+      type: object
+    ApplicationTechResource:
+      properties:
+        tech:
+          description: Technology
+          type: string
+      type: object
+    ApplicationTechnologiesResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        techs:
+          description: List of techs
+          items:
+            type: string
+          type: array
+      type: object
+    ApplicationTechsResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        techs:
+          description: List of technologies
+          items:
+            $ref: '#/components/schemas/ApplicationTechResource'
+          type: array
+      type: object
+    ApplicationURLEntryResource:
+      properties:
+        impact:
+          description: Impact of related Vulnerability (if one exists)
+          type: string
+        last_time_seen:
+          description: Last time seen
+          format: int64
+          type: integer
+        likelihood:
+          description: Likelihood of related Vulnerability (if one exists)
+          type: string
+        severity:
+          description: Severity of related Vulnerability (if one exists)
+          enum:
+          - NOTE
+          - LOW
+          - MEDIUM
+          - HIGH
+          - CRITICAL
+          type: string
+        url:
+          description: Url
+          type: string
+      type: object
+    ApplicationsAllowedResponse:
+      properties:
+        allowed_apps:
+          description: Number of allowed applications
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationsBaseResponse:
+      properties:
+        applications:
+          description: List of Application Resources
+          items:
+            $ref: '#/components/schemas/ApplicationBaseResource'
+          type: array
+        count:
+          description: Total Applications
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationsFilterResponse:
+      properties:
+        applications:
+          description: List of applications
+          items:
+            $ref: '#/components/schemas/ApplicationResource'
+          type: array
+        count:
+          description: Count
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationsFiltersRequest:
+      properties:
+        appImportances:
+          description: Application Importance
+          items:
+            enum:
+            - UNIMPORTANT
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        environment:
+          description: Server Environment
+          items:
+            enum:
+            - DEVELOPMENT
+            - QA
+            - PRODUCTION
+            type: string
+          type: array
+        excludeRole:
+          description: Exclude application roles
+          type: boolean
+        filterAppCode:
+          description: Filter by application code
+          type: string
+        filterCompliance:
+          description: Filter compliance policies
+          items:
+            type: string
+          type: array
+        filterLanguages:
+          description: Filter languages
+          items:
+            type: string
+          type: array
+        filterServers:
+          description: Filter servers
+          items:
+            type: string
+          type: array
+        filterTags:
+          description: Filter tags
+          items:
+            type: string
+          type: array
+        filterTechs:
+          description: Filter techs
+          items:
+            type: string
+          type: array
+        filterText:
+          description: Filter Text
+          type: string
+        filterVulnSeverities:
+          description: Filter vulnerability severities
+          items:
+            enum:
+            - NOTE
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        includeArchived:
+          description: Include archived
+          type: boolean
+        includeOnlyLicensed:
+          description: Include only licensed applications
+          type: boolean
+        metadataFilters:
+          description: Custom metadata filter groups selected
+          items:
+            $ref: '#/components/schemas/MetadataFilter'
+          type: array
+        quickFilter:
+          description: Quick Filter
+          enum:
+          - all
+          - online
+          - offline
+          - merged
+          - licensed
+          - unlicensed
+          - high-risk
+          - incomplete-protection
+          - violation
+          - archived
+          type: string
+        scoreLetterGrades:
+          description: Filter by Application score letter grade
+          items:
+            enum:
+            - A
+            - B
+            - C
+            - D
+            - F
+            - UNKNOWN
+            type: string
+          type: array
+      type: object
+    ApplicationsGroupRequest:
+      properties:
+        apps:
+          description: List of applications IDs
+          items:
+            type: string
+          type: array
+        group_name:
+          description: Group name
+          type: string
+      type: object
+    ApplicationsIdentityResponse:
+      properties:
+        applications:
+          description: List of Application Resources
+          items:
+            $ref: '#/components/schemas/ApplicationIdentityResource'
+          type: array
+        count:
+          description: Total Applications
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationsNameResponse:
+      properties:
+        applications:
+          description: List of applications
+          items:
+            $ref: '#/components/schemas/ApplicationNameResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationsResponse:
+      properties:
+        applications:
+          description: List of applications
+          items:
+            $ref: '#/components/schemas/ApplicationResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationsRoleResponse:
+      properties:
+        app_role:
+          description: Application Role
+          type: string
+        applications:
+          description: List of Application Role Resource
+          items:
+            $ref: '#/components/schemas/AccessGroupApplicationRoleResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        org_role:
+          description: Organization Role
+          type: string
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        total:
+          description: Total Number of Application
+          format: int64
+          type: integer
+      type: object
+    ApplicationsStigTemplateDetailsResponse:
+      properties:
+        created:
+          description: Date the template was created
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        name:
+          description: Name of the template file
+          type: string
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApplicationsWithBugtrackerResponse:
+      properties:
+        applications:
+          description: List of applications with bugtrackers
+          items:
+            $ref: '#/components/schemas/ApplicationBaseResource'
+          type: array
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        exists_bugtrackers_with_all_apps:
+          description: ''
+          type: boolean
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ApprovalWorkflowSettingsResponse:
+      properties:
+        enabled:
+          description: Whether approval workflow is enabled or not
+          type: boolean
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        severities:
+          description: List of rule severities configured
+          items:
+            enum:
+            - NOTE
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        status:
+          description: List of vulnerability status
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AppsNearExpirationLicensesResponse:
+      properties:
+        applications:
+          description: List of applications nearing expiration license
+          items:
+            $ref: '#/components/schemas/AppNearExpirationLicenseResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AssessRuleBreakdownResource:
+      properties:
+        off_applications:
+          description: List of applications in OFF mode
+          items:
+            type: object
+          type: array
+        on_applications:
+          description: List of applications in ON mode
+          items:
+            type: object
+          type: array
+      type: object
+    AssessSettings:
+      properties:
+        sampling:
+          $ref: '#/components/schemas/SamplingSettings'
+          description: Sampling related settings
+        stacktraceCaptureMode:
+          description: The logging level
+          enum:
+          - ALL
+          - SOME
+          - NONE
+          type: string
+      type: object
+    AssessmentLicenseBreakdownResource:
+      properties:
+        enterpriseApps:
+          description: Number of enterprise applications
+          format: int32
+          type: integer
+        trialApps:
+          description: Number of trial applications
+          format: int32
+          type: integer
+      type: object
+    AttackApplicationResource:
+      properties:
+        application:
+          $ref: '#/components/schemas/ApplicationAttackInfoResource'
+          description: Application
+        attack_label:
+          description: Label
+          type: string
+        end_time:
+          description: End time
+          format: int64
+          type: integer
+        id:
+          description: Attack application ID
+          format: int64
+          type: integer
+        last_event_time:
+          description: Last event time
+          format: int64
+          type: integer
+        probes:
+          description: Total number of probes
+          format: int64
+          type: integer
+        severity:
+          description: Severity code
+          enum:
+          - LOW
+          - MEDIUM
+          - HIGH
+          type: string
+        start_time:
+          description: Start time
+          format: int64
+          type: integer
+        status:
+          description: Attack status
+          enum:
+          - BLOCKED
+          - PROBED
+          - EXPLOITED
+          - BLOCKED_PERIMETER
+          - PROBED_PERIMETER
+          - SUSPICIOUS
+          type: string
+        uuid:
+          description: Attack application UUID
+          type: string
+      type: object
+    AttackApplicationTopResource:
+      properties:
+        application:
+          $ref: '#/components/schemas/ApplicationBaseResource'
+          description: Application
+        attackLabel:
+          description: Label
+          type: string
+        sources:
+          description: List of Sources
+          items:
+            type: string
+          type: array
+        status:
+          description: Attack status
+          enum:
+          - BLOCKED
+          - PROBED
+          - EXPLOITED
+          - BLOCKED_PERIMETER
+          - PROBED_PERIMETER
+          - SUSPICIOUS
+          type: string
+      type: object
+    AttackBaseRequest:
+      properties:
+        attacks:
+          description: Array of attacks
+          items:
+            type: string
+          type: array
+      type: object
+    AttackFilterCatalogDetailsResponse:
+      properties:
+        filters:
+          description: List of available filters for context
+          items:
+            $ref: '#/components/schemas/AttackFilterItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AttackFilterCatalogResponse:
+      properties:
+        catalog:
+          description: List of catalogs
+          items:
+            enum:
+            - tags
+            - status
+            - rules
+            - applications
+            - application_importances
+            - attackers
+            - servers
+            - server_environments
+            - severities
+            type: string
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AttackFilterItem:
+      properties:
+        count:
+          description: Count
+          format: int64
+          type: integer
+        keycode:
+          description: Key code
+          type: string
+        label:
+          description: Label
+          type: string
+      type: object
+    AttackMonitorFilterIdPairResource:
+      properties: {}
+      type: object
+    AttackMonitorFilterRequest:
+      properties:
+        applicationIds:
+          description: List of application ids
+          items:
+            type: string
+          type: array
+        attackers:
+          description: List of attackers
+          items:
+            type: string
+          type: array
+        endDate:
+          description: End date
+          format: int64
+          type: integer
+        environments:
+          description: List of environments
+          items:
+            enum:
+            - DEVELOPMENT
+            - QA
+            - PRODUCTION
+            type: string
+          type: array
+        live:
+          description: Show live attacks
+          type: boolean
+        probed:
+          description: Show probed attacks
+          type: boolean
+        ruleSeverities:
+          description: Rule Severities
+          items:
+            enum:
+            - LOW
+            - MEDIUM
+            - HIGH
+            type: string
+          type: array
+        ruleUuids:
+          description: List of rule uuid
+          items:
+            type: string
+          type: array
+        startDate:
+          description: Start date
+          format: int64
+          type: integer
+        timePeriod:
+          description: Time Period
+          enum:
+          - SECOND
+          - MINUTE
+          - HOUR
+          - DAY
+          type: string
+      type: object
+    AttackMonitorFilterResponse:
+      properties:
+        applications:
+          description: Application Names
+          items:
+            $ref: '#/components/schemas/AttackMonitorFilterIdPairResource'
+          type: array
+        attackers:
+          description: List of attackers
+          items:
+            type: string
+          type: array
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        rule:
+          description: Rule Names
+          items:
+            $ref: '#/components/schemas/AttackMonitorFilterIdPairResource'
+          type: array
+        rule_severities:
+          description: Rule Severities
+          items:
+            enum:
+            - LOW
+            - MEDIUM
+            - HIGH
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AttackMonitorStatsResponse:
+      properties:
+        apps:
+          description: Total number of applications
+          format: int64
+          type: integer
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        highRiskApps:
+          description: Total number of applications with open critical or high vulnerabilities
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        protectedApps:
+          description: Total number of applications with protection enabled
+          format: int64
+          type: integer
+        requestsPerSecond:
+          description: Average number of requests seen by all apps each second
+          format: int64
+          type: integer
+        servers:
+          description: Total number of servers
+          format: int64
+          type: integer
+        serversProtected:
+          description: Total number of protected servers
+          format: int64
+          type: integer
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        totalProductionApps:
+          description: Total number of applications on production servers
+          format: int64
+          type: integer
+        totalProductionServers:
+          description: Total number of production servers
+          format: int64
+          type: integer
+      type: object
+    AttackMonitorTopApplicationResource:
+      properties:
+        app_id:
+          description: Application ID
+          type: string
+        application:
+          description: Application Name
+          type: string
+        blocked_attacks:
+          description: Number of Blocked Attacks
+          format: int64
+          type: integer
+        exploited_attacks:
+          description: Number of Exploited Attacks
+          format: int64
+          type: integer
+        importance:
+          description: Application Importance
+          enum:
+          - UNIMPORTANT
+          - LOW
+          - MEDIUM
+          - HIGH
+          - CRITICAL
+          type: string
+        probed_attacks:
+          description: Number of Probed Attacks
+          format: int64
+          type: integer
+        suspicious_attacks:
+          description: Number of Suspicious Attacks
+          format: int64
+          type: integer
+        total_attacks:
+          description: Number of Total Attacks
+          format: int64
+          type: integer
+      type: object
+    AttackMonitorTopAttackerResource:
+      properties:
+        blocked_events:
+          description: Number of Blocked events
+          format: int64
+          type: integer
+        exploited_events:
+          description: Number of Exploited Events
+          format: int64
+          type: integer
+        probed_events:
+          description: Number of Probed events
+          format: int64
+          type: integer
+        requests:
+          description: Requests
+          format: int32
+          type: integer
+        requests_per_second:
+          description: Requests Per Second
+          format: int32
+          type: integer
+        suspicious_events:
+          description: Number of Suspicious Events
+          format: int64
+          type: integer
+        timestamp:
+          description: Timestamp
+          format: int64
+          type: integer
+        total_events:
+          description: Number of Total events
+          format: int64
+          type: integer
+      type: object
+    AttackMonitorTopEventResource:
+      properties:
+        blocked_attacks:
+          description: Number of Blocked Attacks
+          format: int64
+          type: integer
+        event:
+          description: Event Name
+          type: string
+        exploited_attacks:
+          description: Number of Exploited Attacks
+          format: int64
+          type: integer
+        probed_attacks:
+          description: Number of Probed Attacks
+          format: int64
+          type: integer
+        rule_uuid:
+          description: Rule UUID
+          type: string
+        suspicious_attacks:
+          description: Number of Suspicious Attacks
+          format: int64
+          type: integer
+        total_attacks:
+          description: Number of Total Attacks
+          format: int64
+          type: integer
+      type: object
+    AttackNoteRequest:
+      properties:
+        note:
+          description: Note
+          type: string
+      type: object
+    AttackNoteResource:
+      properties:
+        creation:
+          description: Creation Time
+          format: int64
+          type: integer
+        creator:
+          description: Creator
+          type: string
+        creator_uid:
+          description: Creator uid
+          type: string
+        id:
+          description: Note id
+          format: int64
+          type: integer
+        lastModification:
+          description: Time last modified
+          format: int64
+          type: integer
+        lastUpdater:
+          description: Last updator
+          type: string
+        note:
+          description: Note
+          type: string
+      type: object
+    AttackNotesResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        notes:
+          description: List of notes
+          items:
+            $ref: '#/components/schemas/AttackNoteResource'
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AttackResource:
+      properties:
+        active:
+          description: Active
+          type: boolean
+        application_importance:
+          description: Application importance
+          enum:
+          - UNIMPORTANT
+          - LOW
+          - MEDIUM
+          - HIGH
+          - CRITICAL
+          type: string
+        attack_duration:
+          description: Attack duration
+          format: int64
+          type: integer
+        attack_impact:
+          description: Attack impact
+          enum:
+          - NONE
+          - LOW
+          - MEDIUM
+          - HIGH
+          type: string
+        attack_label:
+          description: Label
+          type: string
+        attackers:
+          description: List of attackers
+          items:
+            type: string
+          type: array
+        attacksApplication:
+          description: List of application attacks
+          items:
+            $ref: '#/components/schemas/AttackApplicationResource'
+          type: array
+        end_time:
+          description: End time
+          format: int64
+          type: integer
+        first_event_time:
+          description: First event time
+          format: int64
+          type: integer
+        id:
+          description: Attack ID
+          format: int64
+          type: integer
+        last_event_time:
+          description: Last event time
+          format: int64
+          type: integer
+        probes:
+          description: Total number of probes
+          format: int64
+          type: integer
+        requests_per_second:
+          description: Requests per second
+          format: int64
+          type: integer
+        rules:
+          description: List of rules
+          items:
+            type: string
+          type: array
+        servers:
+          description: List of servers
+          items:
+            $ref: '#/components/schemas/AttackServerResource'
+          type: array
+        severity_code:
+          description: Severity code
+          enum:
+          - LOW
+          - MEDIUM
+          - HIGH
+          type: string
+        source:
+          description: Source
+          type: string
+        source_name:
+          description: Associated source name
+          type: string
+        start_time:
+          description: Start time
+          format: int64
+          type: integer
+        status:
+          description: Attack status
+          enum:
+          - BLOCKED
+          - PROBED
+          - EXPLOITED
+          - BLOCKED_PERIMETER
+          - PROBED_PERIMETER
+          - SUSPICIOUS
+          type: string
+        suppressed:
+          description: Suppressed
+          type: boolean
+        type:
+          description: Attack type
+          enum:
+          - MANUAL
+          - AUTOMATED
+          type: string
+        user_agents:
+          description: List of user agents
+          items:
+            type: string
+          type: array
+        uuid:
+          description: Attack UUID
+          type: string
+      type: object
+    AttackResponse:
+      properties:
+        attack:
+          $ref: '#/components/schemas/AttackResource'
+          description: Attack Resource
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AttackServerResource:
+      properties:
+        enabled:
+          description: Is server enabled?
+          type: boolean
+        environment:
+          description: Server environment
+          enum:
+          - DEVELOPMENT
+          - QA
+          - PRODUCTION
+          type: string
+        last_event_time:
+          description: Last event time
+          format: int64
+          type: integer
+        name:
+          description: Server name
+          type: string
+        server_id:
+          description: Server ID
+          format: int64
+          type: integer
+        serverpath:
+          description: Server path
+          type: string
+        total_events:
+          description: Total number of events
+          format: int64
+          type: integer
+      type: object
+    AttackStatusBreakdownDetailResource:
+      properties:
+        count:
+          description: Number of attacks
+          format: int32
+          type: integer
+        type:
+          description: Attack type
+          enum:
+          - MANUAL
+          - AUTOMATED
+          type: string
+      type: object
+    AttackStatusBreakdownResource:
+      properties:
+        count:
+          description: Number of attacks
+          format: int32
+          type: integer
+        details:
+          additionalProperties:
+            type: object
+          description: Breakdown details
+          type: string
+        status:
+          description: Attack status
+          enum:
+          - BLOCKED
+          - PROBED
+          - EXPLOITED
+          - BLOCKED_PERIMETER
+          - PROBED_PERIMETER
+          - SUSPICIOUS
+          type: string
+      type: object
+    AttackStatusBreakdownResponse:
+      properties:
+        attack_breakdown:
+          description: Attack Breakdown
+          items:
+            $ref: '#/components/schemas/AttackStatusBreakdownResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        total_attacks:
+          description: Number of attacks
+          format: int32
+          type: integer
+      type: object
+    AttackTypeBreakdownDetailResource:
+      properties:
+        count:
+          description: Number of attacks
+          format: int32
+          type: integer
+        status:
+          description: Attack status
+          enum:
+          - BLOCKED
+          - PROBED
+          - EXPLOITED
+          - BLOCKED_PERIMETER
+          - PROBED_PERIMETER
+          - SUSPICIOUS
+          type: string
+      type: object
+    AttackTypeBreakdownResource:
+      properties:
+        count:
+          description: Number of attacks
+          format: int32
+          type: integer
+        details:
+          additionalProperties:
+            type: object
+          description: Breakdown details
+          type: string
+        type:
+          description: Attack type
+          enum:
+          - MANUAL
+          - AUTOMATED
+          type: string
+      type: object
+    AttackTypeBreakdownResponse:
+      properties:
+        attack_breakdown:
+          description: Attack Breakdown
+          items:
+            $ref: '#/components/schemas/AttackTypeBreakdownResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        total_attacks:
+          description: Number of attacks
+          format: int32
+          type: integer
+      type: object
+    AttacksResponse:
+      properties:
+        attacks:
+          description: List of attacks Resource
+          items:
+            $ref: '#/components/schemas/AttackResource'
+          type: array
+        count:
+          description: Count
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AttacksUUIDsResponse:
+      properties:
+        attacks:
+          description: List of Attacks UUIDs
+          items:
+            type: string
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AuditLogResponseItem:
+      properties:
+        logs:
+          description: List of logs
+          items:
+            $ref: '#/components/schemas/AuditLogResponseItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        total:
+          description: Total number of logs
+          format: int32
+          type: integer
+      type: object
+    AuditRequest:
+      properties:
+        endDate:
+          description: End date
+          format: date
+          type: string
+        keyword:
+          description: Keyword
+          type: string
+        startDate:
+          description: Start date
+          format: date
+          type: string
+      type: object
+    AuthModeResponse:
+      properties:
+        auth_mode:
+          description: Authentication mode
+          enum:
+          - DB
+          - LDAP
+          - AD
+          - SAML
+          - HTTP_HEADER
+          type: string
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        properties:
+          additionalProperties:
+            type: object
+          description: Properties map
+          type: string
+        skip_user_validation:
+          description: Skip user validation preference
+          type: boolean
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    AuthSettingsResponse:
+      properties:
+        managing_users:
+          description: TS controls the users
+          type: boolean
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        user_attribute:
+          description: User attribute
+          type: string
+      type: object
+    AuthUsersResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        users:
+          description: List of users
+          items:
+            type: string
+          type: array
+      type: object
+    BackgroundJobResponse:
+      properties:
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        jobId:
+          description: Job id
+          type: string
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    BaseAccessAccountItem:
+      properties:
+        exceptions:
+          description: List of exceptions
+          items:
+            $ref: '#/components/schemas/AccessControlAccountExceptionItem'
+          type: array
+      type: object
+    BaseAccessAppItem:
+      properties:
+        exceptions:
+          description: List of exceptions
+          items:
+            $ref: '#/components/schemas/AccessControlOrgExceptionItem'
+          type: array
+        onboard_role:
+          description: The Applications Onboard Role
+          type: string
+        role:
+          description: All Applications Role
+          type: string
+      type: object
+    BaseAccessGroupRequest:
+      properties:
+        name:
+          description: EAC Group Name
+          type: string
+      type: object
+    BaseAccessGroupUserRequest:
+      properties:
+        users:
+          description: List of users
+          items:
+            type: string
+          type: array
+      type: object
+    BaseAccessOrgItem:
+      properties:
+        id:
+          description: Organization ID
+          type: string
+        role:
+          description: Role name
+          type: string
+      type: object
+    BaseApiCountResponse:
+      properties:
+        count:
+          description: NUmber of matching elements
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    BaseApiFormResponse:
+      properties:
+        impersonationEnabled:
+          description: the value of impersonationEnabled property
+          type: boolean
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    BaseApiResponse:
+      properties:
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    BugtrackerApplicationResource:
+      properties:
+        all_applications:
+          description: Is all applications selected?
+          type: boolean
+        app_criterion:
+          description: Is applications configuration option selected?
+          type: boolean
+        application_criterion:
+          description: Indicates the type of application criterion used for filtering
+          enum:
+          - NONE
+          - ID
+          - IMPORTANCE
+          - APP_TAGS
+          type: string
+        applications:
+          description: List of applications
+          items:
+            $ref: '#/components/schemas/ApplicationResource'
+          type: array
+        bugtracker_id:
+          description: Bugtracker ID
+          format: int64
+          type: integer
+        connection_unavailable:
+          description: Has troubles with connection?
+          type: boolean
+        contrast_product:
+          description: The product for which bugtracker application is configured
+          enum:
+          - ASSESS
+          - OSS
+          - SCAN
+          - SERVERLESS
+          type: string
+        deployment_mode:
+          description: Bug tracker deployment mode
+          type: string
+        full_integration:
+          description: Is full integration active?
+          type: boolean
+        has_two_way_integration:
+          description: Has Two way integration configured?
+          type: boolean
+        host:
+          description: Hostname
+          type: string
+        importance:
+          description: List of application importances
+          items:
+            enum:
+            - UNIMPORTANT
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        keycode:
+          description: Bugtracker keycode
+          type: string
+        name:
+          description: Name
+          type: string
+        serverless_account_ids:
+          description: List of serverless account ids
+          items:
+            type: string
+          type: array
+        serverless_categories:
+          description: List of serverless categories
+          items:
+            enum:
+            - DEPENDENCIES
+            - EXPLOITS
+            - PERMISSIONS
+            - SECRET
+            type: string
+          type: array
+        type:
+          description: Bugtracker type
+          type: string
+        username:
+          description: Username
+          type: string
+        version:
+          description: Bug tracker version
+          type: string
+      type: object
+    BugtrackerCredentialsRequest:
+      properties:
+        credentials_update:
+          description: Indicates if an existing credentials will be updated with this
+            fields
+          type: boolean
+        host:
+          description: Bugtracker host
+          type: string
+        name:
+          description: Bugtracker credentials name
+          type: string
+        password:
+          description: Password
+          type: string
+        username:
+          description: Username
+          type: string
+      type: object
+    BugtrackerPriorityRequest:
+      properties:
+        traces:
+          description: Vulnerability/Instances UUIDs
+          items:
+            type: object
+          type: array
+      type: object
+    BugtrackerPriorityResponse:
+      properties:
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        priority:
+          description: Priority
+          type: string
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    BugtrackerRequest:
+      properties:
+        credentials:
+          $ref: '#/components/schemas/BugtrackerCredentialsRequest'
+          description: New set of Bugtracker credentials
+        credentials_id:
+          description: Id of the used credentials set
+          type: string
+        host:
+          description: Host
+          type: string
+        name:
+          description: Bugtracker Name
+          type: string
+        password:
+          description: Password
+          type: string
+        username:
+          description: Username
+          type: string
+      type: object
+    BugtrackerResponse:
+      properties:
+        bugtracker_errors:
+          description: List of bugtracker errors
+          items:
+            type: string
+          type: array
+        error_code:
+          description: Status returned from bugtracker
+          format: int32
+          type: integer
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    BugtrackerTwoWayIntegrationRequest:
+      properties:
+        issueResolution:
+          description: Resolution Id
+          type: string
+        issueStatus:
+          description: Issue Status Id
+          type: string
+        traceStatus:
+          description: Trace Status
+          type: string
+        traceSubstatus:
+          description: Trace Substatus
+          type: string
+      type: object
+    BugtrackerTwoWayIntegrationResource:
+      properties:
+        issue_resolution:
+          description: Resolution ID
+          type: string
+        issue_status:
+          description: Status ID
+          type: string
+        trace_status:
+          description: Trace Status
+          type: string
+        trace_substatus:
+          description: Trace Substatus
+          type: string
+      type: object
+    BugtrackersApplicationsResponse:
+      properties:
+        bugtrackers:
+          description: List of bugtrackers
+          items:
+            $ref: '#/components/schemas/BugtrackerApplicationResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    BugzillaBugtrackerApplicationResource:
+      properties:
+        all_applications:
+          description: Is all applications selected?
+          type: boolean
+        app_criterion:
+          description: Is applications configuration option selected?
+          type: boolean
+        application_criterion:
+          description: Indicates the type of application criterion used for filtering
+          enum:
+          - NONE
+          - ID
+          - IMPORTANCE
+          - APP_TAGS
+          type: string
+        applications:
+          description: List of applications
+          items:
+            $ref: '#/components/schemas/ApplicationResource'
+          type: array
+        bugtracker_id:
+          description: Bugtracker ID
+          format: int64
+          type: integer
+        component:
+          description: Component name
+          type: string
+        connection_unavailable:
+          description: Has troubles with connection?
+          type: boolean
+        contrast_product:
+          description: The product for which bugtracker application is configured
+          enum:
+          - ASSESS
+          - OSS
+          - SCAN
+          - SERVERLESS
+          type: string
+        deployment_mode:
+          description: Bug tracker deployment mode
+          type: string
+        full_integration:
+          description: Is full integration active?
+          type: boolean
+        has_two_way_integration:
+          description: Has Two way integration configured?
+          type: boolean
+        host:
+          description: Hostname
+          type: string
+        importance:
+          description: List of application importances
+          items:
+            enum:
+            - UNIMPORTANT
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        keycode:
+          description: Bugtracker keycode
+          type: string
+        name:
+          description: Name
+          type: string
+        priority:
+          description: Priority
+          type: string
+        product:
+          description: Product name
+          type: string
+        serverless_account_ids:
+          description: List of serverless account ids
+          items:
+            type: string
+          type: array
+        serverless_categories:
+          description: List of serverless categories
+          items:
+            enum:
+            - DEPENDENCIES
+            - EXPLOITS
+            - PERMISSIONS
+            - SECRET
+            type: string
+          type: array
+        type:
+          description: Bugtracker type
+          type: string
+        username:
+          description: Username
+          type: string
+        version:
+          description: Version
+          type: string
+      type: object
+    BugzillaBugtrackerRequest:
+      properties:
+        applications:
+          description: List of application ids
+          items:
+            type: string
+          type: array
+        component:
+          description: Component name
+          type: string
+        credentials:
+          $ref: '#/components/schemas/BugtrackerCredentialsRequest'
+          description: New set of Bugtracker credentials
+        credentials_id:
+          description: Id of the used credentials set
+          type: string
+        host:
+          description: Host
+          type: string
+        name:
+          description: Bugtracker Name
+          type: string
+        password:
+          description: Password
+          type: string
+        priority:
+          description: Priority
+          type: string
+        product:
+          description: Product name
+          type: string
+        username:
+          description: Username
+          type: string
+        version:
+          description: Version
+          type: string
+      type: object
+    BugzillaBugtrackerResponse:
+      properties:
+        bugtracker:
+          $ref: '#/components/schemas/BugzillaBugtrackerApplicationResource'
+          description: Bugzilla configuration
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    BulkBackgroundJobResponse:
+      properties:
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        jobId:
+          description: Job id
+          type: string
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        total:
+          description: total
+          format: int64
+          type: integer
+      type: object
+    BulkServerSettings:
+      properties:
+        assess:
+          $ref: '#/components/schemas/AssessSettings'
+          description: Assess related settings
+        environment:
+          description: The deployment environment
+          enum:
+          - DEVELOPMENT
+          - QA
+          - PRODUCTION
+          type: string
+        logLevel:
+          description: The logging level
+          enum:
+          - ERROR
+          - WARN
+          - INFO
+          - DEBUG
+          - TRACE
+          type: string
+        protect:
+          $ref: '#/components/schemas/ProtectSettings'
+          description: Protect related settings
+      type: object
+    BulkUserCreateResponse:
+      properties:
+        created:
+          description: Users Created
+          format: int64
+          type: integer
+        errors:
+          description: Errors
+          items:
+            type: object
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    CategoryRulesResponse:
+      properties:
+        categories:
+          description: List of categories
+          items:
+            type: string
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    CompliancePoliciesResponse:
+      properties:
+        count:
+          description: Total number of compliance policies
+          format: int64
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        policies:
+          description: List of compliance policies
+          items:
+            $ref: '#/components/schemas/CompliancePolicyResource'
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    CompliancePolicyBaseResource:
+      properties:
+        enabled:
+          description: Is enabled?
+          type: boolean
+        key:
+          description: Compliance policy key
+          type: string
+        name:
+          description: Compliance policy shortened name
+          type: string
+        policy_id:
+          description: Compliance policy id
+          format: int64
+          type: integer
+        readonly:
+          description: Is readonly policy?
+          type: boolean
+      type: object
+    CompliancePolicyRequest:
+      properties:
+        all_applications:
+          description: Apply to all applications?
+          type: boolean
+        all_rules:
+          description: Apply to all rules?
+          type: boolean
+        application_importance:
+          description: List of Application Importance
+          items:
+            enum:
+            - UNIMPORTANT
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        applications:
+          description: List of Applications
+          items:
+            type: string
+          type: array
+        name:
+          description: Name
+          type: string
+        rule_severities:
+          description: List of Rule Severities
+          items:
+            enum:
+            - NOTE
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        rules:
+          description: List of Rules
+          items:
+            type: string
+          type: array
+        standards:
+          description: List of security standards
+          items:
+            type: string
+          type: array
+      type: object
+    CompliancePolicyResource:
+      properties:
+        all_applications:
+          description: Apply to all applications
+          type: boolean
+        all_rules:
+          description: Apply to all rules
+          type: boolean
+        application_importance:
+          description: List of application importance
+          items:
+            enum:
+            - UNIMPORTANT
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        applications:
+          description: List of applications
+          items:
+            $ref: '#/components/schemas/ApplicationIdentityResource'
+          type: array
+        enabled:
+          description: Is enabled?
+          type: boolean
+        key:
+          description: Compliance policy key
+          type: string
+        name:
+          description: Compliance policy shortened name
+          type: string
+        policy_id:
+          description: Compliance policy id
+          format: int64
+          type: integer
+        readonly:
+          description: Is readonly policy?
+          type: boolean
+        rule_severities:
+          description: List of rule severities
+          items:
+            enum:
+            - NOTE
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        rules:
+          description: List of rules
+          items:
+            $ref: '#/components/schemas/RuleBaseResource'
+          type: array
+        standards:
+          description: List of security standards
+          items:
+            $ref: '#/components/schemas/ComplianceReportResource'
+          type: array
+        valid:
+          description: Is policy valid?
+          type: boolean
+      type: object
+    CompliancePolicyResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        policy:
+          $ref: '#/components/schemas/CompliancePolicyResource'
+          description: Compliance Policy
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ComplianceReportResource:
+      properties:
+        description:
+          description: Report Description
+          type: string
+        name:
+          description: Report Name
+          type: string
+        type:
+          description: Report Type
+          type: string
+      type: object
+    ComplianceReportsResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        reports:
+          description: List of reports
+          items:
+            $ref: '#/components/schemas/ComplianceReportResource'
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ComponentView:
+      properties:
+        remoteHost:
+          description: Remote host
+          type: string
+        remotePort:
+          description: Remote port
+          type: string
+        type:
+          description: Type
+          type: string
+        url:
+          description: URL
+          type: string
+        vendor:
+          description: Vendor
+          type: string
+      type: object
+    DateFormatsResponse:
+      properties:
+        date_formats:
+          additionalProperties:
+            type: string
+          description: List of Date formats
+          type: object
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    DefaultAbsoluteTimeoutResponse:
+      properties:
+        absolute_timeout:
+          description: Absolute timeout
+          format: int32
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    DefaultIdleTimeoutResponse:
+      properties:
+        idle_timeout:
+          description: Idle timeout
+          format: int32
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    DefaultUserAvatarRequest:
+      properties:
+        default_avatar:
+          description: Default Avatar name
+          type: string
+      type: object
+    EditProfileRequest:
+      properties:
+        date_format:
+          description: Date format
+          type: string
+        first_name:
+          description: First name
+          type: string
+        language:
+          description: Language
+          type: string
+        last_name:
+          description: Last name
+          type: string
+        time_format:
+          description: Time format
+          type: string
+        time_zone:
+          description: Time zone
+          type: string
+      type: object
+    EditUserRequest:
+      properties:
+        api_only:
+          description: API only
+          type: boolean
+        date_format:
+          description: Date format
+          type: string
+        enabled:
+          description: Enabled
+          type: boolean
+        first_name:
+          description: First name
+          type: string
+        group_names:
+          description: List of groups names
+          items:
+            type: string
+          type: array
+        groups:
+          description: List of groups IDs
+          items:
+            format: int64
+            type: integer
+          type: array
+        last_name:
+          description: Last name
+          type: string
+        protect:
+          description: Protect enabled
+          type: boolean
+        role:
+          description: Organization role
+          format: int64
+          type: integer
+        role_name:
+          description: Organization role name
+          type: string
+        time_format:
+          description: Time format
+          type: string
+        time_zone:
+          description: Time zone
+          type: string
+      type: object
+    EventFilterCatalogDetailsResponse:
+      properties:
+        filters:
+          description: List of available filters for context
+          items:
+            $ref: '#/components/schemas/EventFilterItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    EventFilterCatalogResponse:
+      properties:
+        catalogs:
+          description: List of catalogs
+          items:
+            enum:
+            - tags
+            - severities
+            - results
+            - rules
+            - applications
+            - servers
+            - environments
+            - attackers
+            - source-names
+            type: string
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    EventFilterItem:
+      properties:
+        count:
+          description: Count
+          format: int64
+          type: integer
+        keycode:
+          description: Key code
+          type: string
+        label:
+          description: Label
+          type: string
+      type: object
+    EventNoteRequest:
+      properties:
+        note:
+          description: Note
+          type: string
+      type: object
+    EventNoteResource:
+      properties:
+        creation:
+          description: Creation Time
+          format: int64
+          type: integer
+        creator:
+          description: Creator
+          type: string
+        creator_avatar_url:
+          description: Creator avatar URL
+          type: string
+        creator_uid:
+          description: Creator uid
+          type: string
+        id:
+          description: Note id
+          format: int64
+          type: integer
+        lastModification:
+          description: Time last modified
+          format: int64
+          type: integer
+        lastUpdater:
+          description: Last updator
+          type: string
+        note:
+          description: Note
+          type: string
+        uuid:
+          description: Note Uuid
+          type: string
+      type: object
+    EventNotesResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        notes:
+          description: List of notes
+          items:
+            $ref: '#/components/schemas/EventNoteResource'
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    EventReadNotesResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        unread:
+          description: Has unread messages
+          type: boolean
+      type: object
+    EventRequest:
+      properties:
+        applications:
+          description: Filter applications
+          items:
+            type: string
+          type: array
+        attackUuid:
+          description: Attack UUID
+          type: string
+        attackers:
+          description: Filter attackers
+          items:
+            type: string
+          type: array
+        endDate:
+          description: End date
+          format: int64
+          type: integer
+        environments:
+          description: Filter servers environments
+          items:
+            enum:
+            - DEVELOPMENT
+            - QA
+            - PRODUCTION
+            type: string
+          type: array
+        events:
+          description: List of attack events
+          items:
+            type: string
+          type: array
+        includeBotBlockers:
+          description: Include bot blocking events
+          type: boolean
+        includeIpBlacklist:
+          description: Include IP blacklist events
+          type: boolean
+        includeSuppressed:
+          description: Include suppressed events
+          type: boolean
+        keyword:
+          description: Keyword
+          type: string
+        live:
+          description: Active Attacks
+          type: boolean
+        quickFilter:
+          description: Quick Filter
+          enum:
+          - all
+          - effective
+          - production
+          - active-attack
+          - manual
+          - automated
+          type: string
+        results:
+          description: Filter results
+          items:
+            enum:
+            - BLOCKED
+            - PROBED
+            - EXPLOITED
+            - BLOCKED_PERIMETER
+            - PROBED_PERIMETER
+            - SUSPICIOUS
+            type: string
+          type: array
+        rules:
+          description: Filter rules
+          items:
+            type: string
+          type: array
+        servers:
+          description: Filter servers
+          items:
+            format: int64
+            type: integer
+          type: array
+        severities:
+          description: Attack Severities
+          items:
+            enum:
+            - LOW
+            - MEDIUM
+            - HIGH
+            type: string
+          type: array
+        sourceNameIDs:
+          description: Filter by source name IDs
+          items:
+            type: string
+          type: array
+        startDate:
+          description: Start date
+          format: int64
+          type: integer
+        statuses:
+          description: Attack Statuses
+          items:
+            enum:
+            - BLOCKED
+            - PROBED
+            - EXPLOITED
+            - BLOCKED_PERIMETER
+            - PROBED_PERIMETER
+            - SUSPICIOUS
+            type: string
+          type: array
+        tags:
+          description: Filter tags
+          items:
+            type: string
+          type: array
+      type: object
+    EventResource:
+      properties:
+        application:
+          $ref: '#/components/schemas/ApplicationAttackInfoResource'
+          description: Application Resource
+        attack_suppressed:
+          description: Is attack suppressed?
+          type: boolean
+        attack_type:
+          description: Type of attack
+          enum:
+          - MANUAL
+          - AUTOMATED
+          type: string
+        attack_uuid:
+          description: Attack UUID
+          type: string
+        attackers:
+          description: List of attackers
+          items:
+            type: string
+          type: array
+        callLocation:
+          description: Call Location
+          type: string
+        details:
+          description: Details
+          type: string
+        detectionType:
+          description: Detection type
+          type: string
+        displayName:
+          description: Display name
+          type: string
+        event_uuid:
+          description: Event UUID
+          type: string
+        exclusion_created:
+          description: Has this event an exclusion created
+          type: boolean
+        httpRequest:
+          description: HTTP Request
+          type: object
+        received:
+          description: Received
+          format: int64
+          type: integer
+        result:
+          description: Activity rule type
+          enum:
+          - BLOCKED
+          - PROBED
+          - EXPLOITED
+          - BLOCKED_PERIMETER
+          - PROBED_PERIMETER
+          - SUSPICIOUS
+          type: string
+        rule:
+          description: Rule name
+          type: string
+        rule_id:
+          description: Rule Id
+          format: int64
+          type: integer
+        rule_uuid:
+          description: Rule UUID is a string that uniquely identifies the RASP rule
+            associated with this attack event
+          type: string
+        server:
+          $ref: '#/components/schemas/ServerResource'
+          description: Server
+        source:
+          description: Source IP
+          type: string
+        sourceName:
+          description: Source Name details
+          type: object
+        source_name:
+          description: Source Name
+          type: string
+        suppressed:
+          description: Suppressed
+          type: boolean
+        tags:
+          description: Tags
+          items:
+            type: string
+          type: array
+        type:
+          description: Type of attack event (rule, IP blacklist, etc.)
+          type: string
+        url:
+          description: URL. Empty if this RASP did not occur in the context of an
+            HTTP request
+          type: string
+        user_input:
+          $ref: '#/components/schemas/EventUserInputResource'
+          description: User input values
+      type: object
+    EventSummaryResource:
+      properties:
+        details:
+          description: RASP details
+          type: object
+        event:
+          $ref: '#/components/schemas/EventResource'
+          description: Event
+        hidden:
+          description: Rule Visibility
+          type: boolean
+        request:
+          description: RASP HTTP Request context details. null if the attack is not
+            associated with an HTTP request (e.g. exploited some other protocol)
+          type: object
+        ruleUUID:
+          description: Rule UUID
+          type: string
+        story:
+          description: Story of the event
+          type: object
+      type: object
+    EventSummaryResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        summary:
+          $ref: '#/components/schemas/EventSummaryResource'
+          description: Event summary
+      type: object
+    EventSuppressResponse:
+      properties:
+        events_suppressed:
+          description: Total events suppressed
+          format: int32
+          type: integer
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    EventUserInputResource:
+      properties:
+        name:
+          description: Parameter name
+          type: string
+        omitted_value:
+          description: Is input value omitted?
+          type: boolean
+        truncated_value:
+          description: Was the input value truncated?
+          type: boolean
+        type:
+          description: Source input type
+          enum:
+          - BODY
+          - COOKIE_NAME
+          - COOKIE_VALUE
+          - HEADER
+          - PARAMETER_NAME
+          - PARAMETER_VALUE
+          - QUERYSTRING
+          - URI
+          - SOCKET
+          - JSON_VALUE
+          - JSON_ARRAYED_VALUE
+          - MULTIPART_CONTENT_TYPE
+          - MULTIPART_VALUE
+          - MULTIPART_FIELD_NAME
+          - MULTIPART_NAME
+          - XML_VALUE
+          - DWR_VALUE
+          - UNKNOWN
+          - METHOD
+          - REQUEST
+          - URL_PARAMETER
+          type: string
+        value:
+          description: Value
+          type: string
+      type: object
+    EventsResponse:
+      properties:
+        count:
+          description: Count
+          format: int64
+          type: integer
+        events:
+          description: List of events
+          items:
+            $ref: '#/components/schemas/EventResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    ExistingUserRequest:
+      properties:
+        api_only:
+          description: API only
+          type: boolean
+        enabled:
+          description: Enabled
+          type: boolean
+        groups:
+          description: List of groups IDs
+          items:
+            format: int64
+            type: integer
+          type: array
+        protect:
+          description: Protect
+          type: boolean
+        role:
+          description: Organization role
+          format: int64
+          type: integer
+        username:
+          description: Username
+          type: string
+      type: object
+    ExpirationDateLicensesResource:
+      properties:
+        expiration:
+          description: Expiration date
+          format: date-time
+          type: string
+        expiration_time:
+          description: Expiration timestamp
+          format: int64
+          type: integer
+        licenses:
+          description: Number of licenses to expire
+          format: int64
+          type: integer
+      type: object
+    ExpiredPasswordRequest:
+      properties:
+        oldPassword:
+          description: Old Password
+          type: string
+        password:
+          description: Password
+          type: string
+      type: object
+    Facet:
+      properties:
+        displayName:
+          description: Human-readable identifier for the facet
+          type: string
+        name:
+          description: Unique identifier for the facet
+          type: string
+        totalCount:
+          description: Total number of items considered when calculating the facet
+            values
+          format: int32
+          type: integer
+        values:
+          description: Set of values contained by the facet
+          items:
+            $ref: '#/components/schemas/FacetValue'
+          type: array
+      type: object
+    FacetValue:
+      properties:
+        count:
+          description: The number of items that meet the qualification of the facet
+            value
+          format: int32
+          type: integer
+        displayLabel:
+          description: Additional human-readable identifier for the facet value
+          type: string
+        displayName:
+          description: Human-readable identifier for the facet value
+          type: string
+        value:
+          description: Unique identifier for the facet value
+          type: string
+      type: object
+    FacetsResult:
+      properties:
+        facets:
+          description: Set of facets
+          items:
+            $ref: '#/components/schemas/Facet'
+          type: array
+      type: object
+    FieldErrorItem:
+      properties:
+        field:
+          description: Field Name
+          type: string
+        message:
+          description: Error Message
+          type: string
+      type: object
+    GeneralSettingsResponse:
+      properties:
+        diagnosticsCollectionEnabled:
+          description: true if restricted edit role is allowed, false otherwise
+          type: boolean
+        isEOP:
+          description: true if Teamserver is running in EOP mode, false otherwise
+          type: boolean
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        restrictedEditRoleEnabled:
+          description: true if restricted edit role is allowed, false otherwise
+          type: boolean
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    GetTraceEvent:
+      properties:
+        codeView:
+          description: Raw code recreation
+          type: object
+        collapsedEvents:
+          description: List of collapsed events
+          items:
+            $ref: '#/components/schemas/GetTraceEvent'
+          type: array
+        dataView:
+          description: Data snapshot
+          type: object
+        description:
+          description: Event description
+          type: string
+        dupes:
+          description: '# of duplicated events collapsed'
+          format: int32
+          type: integer
+        extraDetails:
+          description: Event extra details
+          type: string
+        id:
+          description: Id
+          type: string
+        important:
+          description: Is important
+          type: boolean
+        probableStartLocationView:
+          description: Probable start location
+          type: object
+        type:
+          description: Type
+          type: string
+      type: object
+    GitHubBugtrackerFieldsRequest:
+      properties:
+        all_applications:
+          description: All applications selected
+          type: boolean
+        app_criterion:
+          description: Application importance or applications selected
+          type: boolean
+        applications:
+          description: List of application Ids
+          items:
+            type: string
+          type: array
+        assignee:
+          description: Assignee
+          type: string
+        auth_type:
+          description: Authentication type
+          enum:
+          - BASIC
+          - OAUTH2
+          type: string
+        auto_create_tickets_all_rules:
+          description: Whether all rules selected for creating tickets automatically
+          type: boolean
+        auto_create_tickets_enabled:
+          description: Whether creating tickets automatically is enabled
+          type: boolean
+        auto_create_tickets_rules:
+          description: List of rules for creating tickets automatically
+          items:
+            type: string
+          type: array
+        auto_create_tickets_severities:
+          description: List of rule severities for creating tickets automatically
+          items:
+            enum:
+            - NOTE
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        bugtracker_id:
+          description: Bugtracker ID
+          format: int64
+          type: integer
+        credentials:
+          $ref: '#/components/schemas/BugtrackerCredentialsRequest'
+          description: New set of Bugtracker credentials
+        credentials_id:
+          description: Id of the used credentials set
+          type: string
+        fields:
+          $ref: '#/components/schemas/GitHubFieldsResource'
+          description: List of GitHub fields
+        github_org:
+          description: User's GitHub organization
+          type: string
+        host:
+          description: Host
+          type: string
+        importance:
+          description: app importance
+          items:
+            type: string
+          type: array
+        issue_type:
+          description: Default issue type
+          type: string
+        name:
+          description: Bugtracker Name
+          type: string
+        password:
+          description: Password
+          type: string
+        priority_critical:
+          description: Priority critical
+          type: string
+        priority_field_available:
+          description: Is priority field available?
+          type: boolean
+        priority_high:
+          description: Priority high
+          type: string
+        priority_low:
+          description: Priority low
+          type: string
+        priority_medium:
+          description: Priority medium
+          type: string
+        priority_note:
+          description: Priority note
+          type: string
+        project:
+          description: Project
+          type: string
+        repository:
+          description: GitHub repository
+          type: string
+        username:
+          description: Username
+          type: string
+      type: object
+    GitHubBugtrackerFieldsResource:
+      properties:
+        all_applications:
+          description: All applications selected
+          type: boolean
+        app_criterion:
+          description: Are we choosing by application name (true) or application importance
+            (false)
+          type: boolean
+        application_criterion:
+          description: Indicates the type of criterion for the application
+          enum:
+          - NONE
+          - ID
+          - IMPORTANCE
+          - APP_TAGS
+          type: string
+        applications:
+          description: List of application Ids
+          items:
+            type: string
+          type: array
+        assignee:
+          description: Assignee
+          type: string
+        assignees:
+          description: List of assignees
+          items:
+            type: string
+          type: array
+        auth_type:
+          description: GitHub authentication type
+          enum:
+          - BASIC
+          - OAUTH2
+          type: string
+        auto_create_tickets_all_rules:
+          description: Whether all rules selected for creating tickets automatically
+          type: boolean
+        auto_create_tickets_enabled:
+          description: Whether creating tickets automatically is enabled
+          type: boolean
+        auto_create_tickets_rules:
+          description: List of rules for creating tickets automatically
+          items:
+            $ref: '#/components/schemas/RuleBaseResource'
+          type: array
+        auto_create_tickets_severities:
+          description: List of rule severities for creating tickets automatically
+          items:
+            enum:
+            - NOTE
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        bugtracker_id:
+          description: Bugtracker ID
+          format: int64
+          type: integer
+        credentials:
+          description: Credentials set
+          type: object
+        host:
+          description: Host
+          type: string
+        importance:
+          description: app importance
+          items:
+            type: string
+          type: array
+        issue_type:
+          description: Default issue type
+          type: string
+        labels:
+          description: List of repository labels
+          items:
+            type: string
+          type: array
+        milestone:
+          description: Repository milestone
+          format: int64
+          type: integer
+        name:
+          description: Bugtracker Name
+          type: string
+        priority_critical:
+          description: Priority critical
+          type: string
+        priority_field_available:
+          description: Is priority field available?
+          type: boolean
+        priority_high:
+          description: Priority high
+          type: string
+        priority_low:
+          description: Priority low
+          type: string
+        priority_medium:
+          description: Priority medium
+          type: string
+        priority_note:
+          description: Priority note
+          type: string
+        project:
+          description: Project
+          type: string
+        username:
+          description: Username
+          type: string
+      type: object
+    GitHubBugtrackerOrganizationsResource:
+      properties:
+        organizations:
+          description: List of user's GitHub organizations
+          items:
+            type: string
+          type: array
+        selected_organization:
+          $ref: '#/components/schemas/GitHubBugtrackerRepositoriesResource'
+          description: Selected organization with its repository list
+      type: object
+    GitHubBugtrackerRepositoriesResource:
+      properties:
+        organization:
+          description: GitHub organization that owns these resources
+          type: string
+        repositories:
+          description: List of GitHub repositories
+          items:
+            type: string
+          type: array
+        repository_settings:
+          $ref: '#/components/schemas/GitHubBugtrackerSettingsResource'
+          description: Selected repository integration settings
+      type: object
+    GitHubBugtrackerRequest:
+      properties:
+        auth_type:
+          description: GitHub authentication type
+          enum:
+          - BASIC
+          - OAUTH2
+          type: string
+        credentials:
+          $ref: '#/components/schemas/BugtrackerCredentialsRequest'
+          description: New set of Bugtracker credentials
+        credentials_id:
+          description: Id of the used credentials set
+          type: string
+        github_org:
+          description: GitHub organization name
+          type: string
+        host:
+          description: Host
+          type: string
+        name:
+          description: Bugtracker Name
+          type: string
+        password:
+          description: Password
+          type: string
+        repository:
+          description: GitHub repository name
+          type: string
+        username:
+          description: Username
+          type: string
+      type: object
+    GitHubBugtrackerResponse:
+      properties:
+        bugtracker:
+          $ref: '#/components/schemas/GitHubBugtrackerFieldsResource'
+          description: GitHub Configuration
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        settings:
+          $ref: '#/components/schemas/GitHubBugtrackerOrganizationsResource'
+          description: Settings of GitHub bugtracker
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    GitHubBugtrackerSettingsResource:
+      properties:
+        assignees:
+          description: List of GitHub repository assignees
+          items:
+            type: string
+          type: array
+        labels:
+          description: List of GitHub repository labels
+          items:
+            type: string
+          type: array
+        milestones:
+          description: List of GitHub repository milestones
+          items:
+            type: string
+          type: array
+        repository:
+          description: GitHub repository that owns these resources
+          type: string
+      type: object
+    GitHubBugtrackerSettingsResponse:
+      properties:
+        bugtracker_errors:
+          description: List of bugtracker errors
+          items:
+            type: string
+          type: array
+        error_code:
+          description: Status returned from bugtracker
+          format: int32
+          type: integer
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        settings:
+          $ref: '#/components/schemas/GitHubBugtrackerOrganizationsResource'
+          description: Settings of GitHub bugtracker
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    GitHubBugtrackerVulnerabilityResource:
+      properties:
+        all_applications:
+          description: Is all applications selected?
+          type: boolean
+        assignees:
+          description: Default assignees
+          items:
+            type: string
+          type: array
+        labels:
+          description: Default labels
+          items:
+            type: string
+          type: array
+        milestone:
+          description: Default milestone
+          format: int64
+          type: integer
+      type: object
+    GitHubBugtrackerVulnerabilityResponse:
+      properties:
+        bugtracker:
+          $ref: '#/components/schemas/GitHubBugtrackerVulnerabilityResource'
+          description: GitHub Configuration
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        settings:
+          $ref: '#/components/schemas/GitHubBugtrackerSettingsResource'
+          description: Settings of GitHub bugtracker
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    GitHubFieldsResource:
+      properties:
+        assignees:
+          description: GitHub issue assignees
+          items:
+            type: string
+          type: array
+        labels:
+          description: Issue labels
+          items:
+            type: string
+          type: array
+        milestone:
+          description: Issue milestone
+          format: int64
+          type: integer
+      type: object
+    HistoryAttacksScoresResponse:
+      properties:
+        items:
+          description: List of Attack Snapshots
+          items:
+            type: object
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    HistoryScoreItem:
+      properties:
+        score:
+          description: Score
+          format: int32
+          type: integer
+        timestamp:
+          description: Time stamp
+          format: int64
+          type: integer
+      type: object
+    HistoryScoresResponse:
+      properties:
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        platform:
+          description: List of Platform Score
+          items:
+            $ref: '#/components/schemas/HistoryScoreItem'
+          type: array
+        security:
+          description: List of Security Score
+          items:
+            $ref: '#/components/schemas/HistoryScoreItem'
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+        total:
+          description: List of Total Score
+          items:
+            $ref: '#/components/schemas/HistoryScoreItem'
+          type: array
+      type: object
+    IPBlacklistNameRequest:
+      properties:
+        name:
+          description: Name of the IP Blacklist/Whitelist Policy
+          type: string
+        trusted:
+          description: If the Address will be added to Blacklist or Whitelist
+          type: boolean
+      type: object
+    IPBlacklistRequest:
+      properties:
+        expiration:
+          description: Expiration
+          format: int32
+          type: integer
+        expiration_time:
+          description: Expiration time
+          format: date-time
+          type: string
+        ip:
+          description: IP Source
+          type: string
+        name:
+          description: Name
+          type: string
+        trusted:
+          description: Trusted
+          type: boolean
+      type: object
+    IPBlacklistResource:
+      properties:
+        enabled_dev:
+          description: If the IP Rule is enabled in Development Server
+          type: boolean
+        enabled_prod:
+          description: If the IP Rule is enabled in Production Server
+          type: boolean
+        enabled_qa:
+          description: If the IP Rule is enabled in QA Server
+          type: boolean
+        expiration:
+          description: Expiration
+          format: int32
+          type: integer
+        expiration_time:
+          description: Expiration time
+          format: date-time
+          type: string
+        ip:
+          description: IP Source
+          type: string
+        name:
+          description: Name
+          type: string
+        trusted:
+          description: Trusted
+          type: boolean
+        uuid:
+          description: UUID
+          type: string
+      type: object
+    IPRangeRequest:
+      properties:
+        ipRange:
+          description: List of IP range
+          items:
+            type: string
+          type: array
+      type: object
+    IPRangeResponse:
+      properties:
+        ipRanges:
+          description: List of IP ranges
+          items:
+            type: string
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    IdentityProviderRequest:
+      properties:
+        saml:
+          description: SAML Settings
+          type: object
+        secret_node_saml:
+          description: SAML Settings for Secret Node
+          type: object
+      type: object
+    IntegrationsApplicationCreateRequest:
+      properties:
+        language:
+          description: Application language
+          enum:
+          - JAVA
+          - DOTNET
+          - NODE
+          - RUBY
+          - PROXY
+          - PYTHON
+          - DOTNET_CORE
+          - GO
+          - PHP
+          type: string
+        name:
+          description: Application name
+          type: string
+        path:
+          description: Application path
+          type: string
+        short_name:
+          description: Application short name
+          type: string
+      type: object
+    IntegrationsApplicationCreateResponse:
+      properties:
+        application:
+          $ref: '#/components/schemas/ApplicationResource'
+          description: Application created
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    IntervalFrequencyItem:
+      properties:
+        count:
+          description: Count
+          format: int64
+          type: integer
+        end:
+          description: End of the Interval
+          format: int64
+          type: integer
+        start:
+          description: Start of the Interval
+          format: int64
+          type: integer
+      type: object
+    IpBlacklistResponse:
+      properties:
+        address:
+          $ref: '#/components/schemas/IPBlacklistResource'
+          description: IP Address
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    IpBlacklistsResponse:
+      properties:
+        addresses:
+          description: List of IP addresses
+          items:
+            $ref: '#/components/schemas/IPBlacklistResource'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    JiraBugtrackerFieldsRequest:
+      properties:
+        all_applications:
+          description: All applications selected
+          type: boolean
+        app_criterion:
+          description: Application importance or applications selected
+          type: boolean
+        applications:
+          description: List of application Ids
+          items:
+            type: string
+          type: array
+        assignee:
+          description: Assignee
+          type: string
+        auto_create_tickets_all_rules:
+          description: Whether all rules selected for creating tickets automatically
+          type: boolean
+        auto_create_tickets_enabled:
+          description: Whether creating tickets automatically is enabled
+          type: boolean
+        auto_create_tickets_rules:
+          description: List of rules for creating tickets automatically
+          items:
+            type: string
+          type: array
+        auto_create_tickets_severities:
+          description: List of rule severities for creating tickets automatically
+          items:
+            enum:
+            - NOTE
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        bugtracker_id:
+          description: Bugtracker ID
+          format: int64
+          type: integer
+        credentials:
+          $ref: '#/components/schemas/BugtrackerCredentialsRequest'
+          description: New set of Bugtracker credentials
+        credentials_id:
+          description: Id of the used credentials set
+          type: string
+        epic_id:
+          description: Bugtracker default epic id
+          type: string
+        fields:
+          description: List of customized fields
+          items:
+            $ref: '#/components/schemas/JiraFieldsResource'
+          type: array
+        host:
+          description: Host
+          type: string
+        importance:
+          description: app importance
+          items:
+            type: string
+          type: array
+        integrations:
+          description: Configuration for the Two Way Integrations
+          items:
+            $ref: '#/components/schemas/BugtrackerTwoWayIntegrationRequest'
+          type: array
+        issue_type:
+          description: Default issue type
+          type: string
+        name:
+          description: Bugtracker Name
+          type: string
+        password:
+          description: Password
+          type: string
+        priority_critical:
+          description: Priority critical
+          type: string
+        priority_field_available:
+          description: Is priority field available?
+          type: boolean
+        priority_high:
+          description: Priority high
+          type: string
+        priority_low:
+          description: Priority low
+          type: string
+        priority_medium:
+          description: Priority medium
+          type: string
+        priority_note:
+          description: Priority note
+          type: string
+        project:
+          description: Project
+          type: string
+        serverless:
+          description: Whether or not the Jira integration is reporting on serverless
+            applications
+          type: boolean
+        serverless_account_ids:
+          description: List of serverless account ids
+          items:
+            type: string
+          type: array
+        serverless_categories:
+          description: List of serverless categories
+          items:
+            enum:
+            - DEPENDENCIES
+            - EXPLOITS
+            - PERMISSIONS
+            - SECRET
+            type: string
+          type: array
+        url:
+          description: Webhook Url
+          type: string
+        username:
+          description: Username
+          type: string
+      type: object
+    JiraBugtrackerRequest:
+      properties:
+        all_users:
+          description: JIRA all matching users
+          type: boolean
+        credentials:
+          $ref: '#/components/schemas/BugtrackerCredentialsRequest'
+          description: New set of Bugtracker credentials
+        credentials_id:
+          description: Id of the used credentials set
+          type: string
+        epic_search:
+          description: Search JIRA for matching epics
+          type: string
+        host:
+          description: Host
+          type: string
+        name:
+          description: Bugtracker Name
+          type: string
+        password:
+          description: Password
+          type: string
+        user_search:
+          description: Search JIRA for matching users
+          type: string
+        username:
+          description: Username
+          type: string
+      type: object
+    JiraBugtrackerSettingsVulnerabilityResource:
+      properties:
+        assignees:
+          description: List of JIRA assignees
+          items:
+            type: string
+          type: array
+        issue_types:
+          description: List of JIRA issue types
+          items:
+            type: string
+          type: array
+        priorities:
+          description: List of JIRA priorities
+          items:
+            type: string
+          type: array
+      type: object
+    JiraBugtrackerVulnerabilityResource:
+      properties:
+        all_applications:
+          description: Is all applications selected?
+          type: boolean
+        assignee:
+          description: Assignee
+          type: string
+        fields:
+          description: List of customized fields
+          items:
+            $ref: '#/components/schemas/JiraFieldsResource'
+          type: array
+        issue_type:
+          description: Default issue type
+          type: string
+        priority_critical:
+          description: Priority critical
+          type: string
+        priority_field_available:
+          description: Is priority field available?
+          type: boolean
+        priority_high:
+          description: Priority high
+          type: string
+        priority_low:
+          description: Priority low
+          type: string
+        priority_medium:
+          description: Priority medium
+          type: string
+        priority_note:
+          description: Priority note
+          type: string
+        project:
+          description: Project
+          type: string
+      type: object
+    JiraBugtrackerVulnerabilityResponse:
+      properties:
+        bugtracker:
+          $ref: '#/components/schemas/JiraBugtrackerVulnerabilityResource'
+          description: Jira configuration
+        errors:
+          description: List of errors
+          items:
+            $ref: '#/components/schemas/FieldErrorItem'
+          type: array
+        messages:
+          description: List of messages
+          items:
+            type: string
+          type: array
+        settings:
+          $ref: '#/components/schemas/JiraBugtrackerSettingsVulnerabilityResource'
+          description: Settings of JIRA bugtracker
+        success:
+          description: Indicates whether API response was successful or not
+          type: boolean
+      type: object
+    JiraFieldsResource:
+      properties:
+        items:
+          description: Field items
+          type: string
+        key:
+          description: Field key
+          type: string
+        type:
+          description: Field type
+          type: string
+        value:
+          description: Field value
+          type: string
+      type: object
+    JobOutcomePolicyRequest:
+      properties:
+        all_applications:
+          description: Policy is applied to all applictions
+          type: boolean
+        all_environments:
+          description: Consider all environments
+          type: boolean
+        all_rules:
+          description: Consider all rules
+          type: boolean
+        all_rules_threshold:
+          description: Threshold for when all rules is true
+          format: int64
+          type: integer
+        app_criterion:
+          description: Criteria to select the applications to apply the policy
+          enum:
+          - NONE
+          - ID
+          - IMPORTANCE
+          - APP_TAGS
+          type: string
+        app_ids:
+          description: Applications for which the policy is applied
+          items:
+            type: string
+          type: array
+        application_tags:
+          description: Application tags for which the policy is applied
+          items:
+            type: string
+          type: array
+        custom_end_date:
+          description: Policy has a custom end date
+          type: boolean
+        custom_start_date:
+          description: Policy has a custom start date
+          type: boolean
+        enabled:
+          description: Policy is considered for calculation
+          type: boolean
+        end_date:
+          description: Vulnerability end date to be considered
+          format: int64
+          type: integer
+        environments:
+          description: Server environments of applications for which the policy is
+            applied
+          items:
+            enum:
+            - DEVELOPMENT
+            - QA
+            - PRODUCTION
+            type: string
+          type: array
+        importances:
+          description: Importances of applications for which the policy is applied
+          items:
+            enum:
+            - UNIMPORTANT
+            - LOW
+            - MEDIUM
+            - HIGH
+            - CRITICAL
+            type: string
+          type: array
+        include_all_start_dates:
+          description: Consider all start dates
